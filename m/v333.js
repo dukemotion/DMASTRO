@@ -9724,3 +9724,52 @@ function render(){ const out=document.getElementById('kc398Out'); if(!out||!wind
 document.addEventListener('click',ev=>{ const t=ev.target.closest&&ev.target.closest('#kc398Out [data-kct]'); if(!t) return; TAB=t.dataset.kct; const y=scrollY; render(); scrollTo(0,y); });
 return {render};
 })();
+window.BH399=(()=>{
+const H=()=>window.AP389.H;
+const P10=['SU','MO','MA','ME','JU','VE','SA','RA','KE','UR'];
+const TNX=()=>({...H().TN,UR:'มฤตยู'}), PNX=()=>({...H().PN,UR:'๐'}), PCX=()=>({...H().PC,UR:'#3fa7a0'});
+const plx=k=>`<b class="ap8p" style="--c:${PCX()[k]}">${PNX()[k]}</b>`;
+const LORDS={SU:[4],MO:[3],MA:[0,7],ME:[2,5],JU:[8,11],VE:[1,6],SA:[9,10],RA:[10]};
+const UCH={SU:0,MO:1,MA:9,ME:5,JU:3,VE:11,SA:6}, MHC={SU:3,MO:0,MA:5,ME:4,JU:7,VE:8,SA:1,RA:9};
+const TANU={1:'จิตใจเป็นตัวเอง เห็นตัวเองสำคัญ เชื่อมั่นในตัวเอง กลัวลำบากจึงป้องกันตัวเองทุกทาง ข้อดีคือจริงใจ ปากกับใจตรงกัน',2:'ผูกพันกับทรัพย์สิน ทำอะไรมุ่งเรื่องเงิน ตั้งใจสร้างฐานะจริงจัง ไม่ยอมเสียเปรียบ ห่วงอาชีพการงาน',3:'รักการสมาคม รักเพื่อน ชอบเดินทาง ชอบติดต่อผู้คน ช่างฝัน ตั้งความหวังให้ตัวเองเสมอ',4:'ชอบอสังหาริมทรัพย์ รักญาติพี่น้อง ห่วงความมั่นคง กลัวปัญหา ไม่ค่อยคิดสู้ ชอบเก็บตัว มีความลับ',5:'รักสนุก ชอบประสบการณ์ใหม่ รักเด็ก ฉลาดหาเงิน ไม่กลัวเสี่ยง ยึดตัวเองเป็นหลัก',6:'กลัวอุปสรรค ไม่ชอบมีศัตรู ไม่ชอบเป็นหนี้แต่มักหนีไม่พ้น ชอบเป็นผู้ตาม ห่วงฐานะ เก็บเงินไม่อยู่'};
+let TAB='house', SEL=1;
+function std(k,s){ const {G,B}=H(), o=[]; if(LORDS[k]&&LORDS[k].includes(s)) o.push(['เกษตร',G]); if(LORDS[k]&&LORDS[k].map(x=>(x+6)%12).includes(s)) o.push(['ประ',B]); if(UCH[k]===s) o.push(['อุจ',G]); if(UCH[k]!=null&&(UCH[k]+6)%12===s) o.push(['นิจ',B]); if(MHC[k]===s) o.push(['มหาจักร',G]); return o; }
+const nvS=l=>Math.floor(H().nrm(l)*9/30)%12;
+function stdFull(k,l){ const {G}=H(), s=H().sg(l); let o=std(k,s); if(k==='MA'&&s===3&&(H().nrm(l)%30)>12) o=o.filter(x=>x[0]!=='นิจ'); if(s===nvS(l)) o.push(['วรโคตมะ',G]); const nv=std(k,nvS(l)).filter(x=>['เกษตร','อุจ','ประ','นิจ'].includes(x[0])).map(x=>['นวางค์'+x[0],x[1]]); return o.concat(nv); }
+const tg=o=>o.length?o.map(([t,c])=>H().tag(t,c)).join(' '):'<small class="note">ปกติ</small>';
+const grade=o=>{ const g=o.filter(x=>x[1]===H().G).length, b=o.filter(x=>x[1]===H().B).length; return g>b?H().G:b>g?H().B:H().Y; };
+function posAll(t){ const o=H().posAt(t); try{ const h=horaOf(new Date(t)); o.KE=posH(h,'KE'); o.UR=posH(h,'UR'); }catch(_){ } return o; }
+const lordOf=s=>H().LRD[s];
+function chain(P,L,hq){ const {sg,cnt}=H(), s=(L+hq-1)%12, p=lordOf(s); if(P[p]==null) return null; const s1=sg(P[p]), h1=cnt(L,s1), q=lordOf(s1), h2=P[q]!=null?cnt(L,sg(P[q])):null; return {s,p,h1,q,h2,st:std(p,s1),self:p===q}; }
+function chainTxt(c,hq){ const {HN,HM}=H(), TN=TNX(); if(!c) return ''; return `<b>${HN[hq-1]}${c.st.length?' ('+c.st.map(x=>x[0]).join(' ')+')':''}–${HN[c.h1-1]}${c.self?'':'–'+HN[c.h2-1]}</b><br><small>เรื่อง${HM[hq]} ถามที่${TN[c.p]} ไปตอบที่เรื่อง${HM[c.h1]}${c.self?' ดาวอยู่เรือนตัวเอง เรื่องนี้มั่นคงในตัว':` แล้วเจ้าเรือนชั้นสอง (${TN[c.q]}) พาไปจบที่เรื่อง${HM[c.h2]}`}${c.st.some(x=>x[1]===H().B)?' · มาตรฐานเสีย เรื่องนี้มักเสื่อมหรือรั่วไหลไปทางนั้น':c.st.some(x=>x[1]===H().G)?' · มาตรฐานดี เรื่องนี้ได้รับการหนุนจากทางนั้น':''}</small>`; }
+function tHouse(X){ const {card,tbl,HN,SN,HM,sg,tag,GD,td}=H(), N=X.N, T=posAll(X.T); const rows=[];
+ for(let h=1;h<=12;h++){ const s=(X.L+h-1)%12, p=lordOf(s), ns=P10.filter(k=>N[k]!=null&&sg(N[k])===s), ts=P10.filter(k=>T[k]!=null&&sg(T[k])===s), c=chain(N,X.L,h), ct=chain(T,X.L,h);
+  rows.push(`<tr class="ap8click" data-bhs="${h}"><td><b>${td(h)}. ${HN[h-1]}</b><br><small>${SN[s]} · ${HM[h]}</small></td><td>${plx(p)}</td><td>${ns.map(plx).join('')||'—'}</td><td>${ts.map(plx).join('')||'—'}</td><td style="min-width:220px">${chainTxt(c,h)}${ct&&c&&(ct.h1!==c.h1)?`<br><small>${tag('จร','#4aa3ff')} ${HN[ct.h1-1]}${ct.self?'':'–'+HN[ct.h2-1]}</small>`:''}</td></tr>`); }
+ return card(GD,'home','ครบ ๑๒ ภพ: เจ้าเรือน ดาวเดิม ดาวจร และจังหวะหนึ่ง–สอง',tbl(['ภพ','เจ้าเรือน','ดาวเดิม','ดาวจร','อ่านภพ (เดิม · จร)'],rows)+'<p class="note">กดแถวเพื่อเปิดภพนั้นในแท็บจังหวะหนึ่ง–สอง</p>'); }
+function tPlanet(X){ const {card,tbl,HN,SN,cnt,sg,GD,td}=H(), TN=TNX(), N=X.N, T=posAll(X.T); let R={}; try{ R=X.bt?taksaNatal(new Date(X.bt)).m:{}; }catch(_){ }
+ const role=k=>{ const n={SU:1,MO:2,MA:3,ME:4,JU:5,VE:6,SA:7,RA:8}[k]; return Object.keys(R).find(r=>R[r]===n)||'—'; };
+ const deg=l=>`${td(Math.floor(l%30))}°${td(String(Math.floor((l%1)*60)).padStart(2,'0'))}′`;
+ return card(GD,'orbit','ครบ ๑๐ ดาว: ตำแหน่ง เรือนที่ครอง มาตรฐาน ทักษา เดิมและจร',tbl(['ดาว','เดิม','ภพ','ครองภพ','มาตรฐานเดิม','ทักษา','จรตอนนี้','มาตรฐานจร'],P10.filter(k=>N[k]!=null).map(k=>{ const s=sg(N[k]), o=stdFull(k,N[k]), rules=(LORDS[k]||[]).map(x=>HN[cnt(X.L,x)-1]); return `<tr class="ap8r" style="--c:${grade(o)}"><td>${plx(k)} ${TN[k]}</td><td>${SN[s]} ${deg(N[k])}</td><td>${HN[cnt(X.L,s)-1]}</td><td><small>${rules.join(' ')||'—'}</small></td><td>${tg(o)}</td><td>${role(k)}</td><td>${T[k]!=null?SN[sg(T[k])]+'<br><small>'+HN[cnt(X.L,sg(T[k]))-1]+'</small>':'—'}</td><td>${T[k]!=null?tg(stdFull(k,T[k])):'—'}</td></tr>`; }))+'<p class="note">มาตรฐาน: เกษตร อุจ ประ นิจ มหาจักร วรโคตมะ และมาตรฐานในนวางค์ · ราหูใช้เกษตร ประ และมหาจักร · เกตุและมฤตยูแสดงเฉพาะวรโคตมะ</p>'); }
+function tStd(X){ const {card,tbl,SN,sg,GD,G,B,HN,HM,cnt}=H(), TN=TNX(), N=X.N; const cols=['เกษตร','อุจ','มหาจักร','วรโคตมะ','ประ','นิจ'];
+ const mk=o=>cols.map(c=>{ const h=o.find(x=>x[0]===c); return `<td style="text-align:center">${h?`<span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${h[1]}"></span>`:''}</td>`; }).join('');
+ const sum=cols.map(c=>[c,P10.filter(k=>N[k]!=null&&stdFull(k,N[k]).some(x=>x[0]===c))]);
+ let tn=''; try{ const r=tanusetCh({pos:N}); if(r&&r.key){ const rules=(LORDS[r.key]||[]).map(x=>cnt(X.L,x)); tn=card(GD,'sun','ดาวตนุเศษ: จิตใจของเจ้าชะตา',`<p>ตนุเศษคือ ${plx(r.key)} ${TN[r.key]} เป็นเจ้าเรือน${rules.map(h=>HN[h-1]).join(' และ ')||'—'} นำความหมายภพนั้นมาบวกกับจิตใจ</p><ul class="ap8yl">${rules.map(h=>`<li style="--c:${GD}"><b>ดาว${HN[h-1]}เป็นตนุเศษ</b> ${TANU[h]||'จิตใจผูกกับเรื่อง'+HM[h]}</li>`).join('')}</ul><p class="note">ตนุเศษคำนวณตามสูตรเดิมของระบบ · ที่มา: รู้ชีวิตด้วยดวงดาว ศ.ดุสิต ระบบถอดความใหม่ · ภพ ๗–๑๒ หน้าที่ส่งมายังไม่ครบ ระบบใช้ความหมายภพแทน</p>`); } }catch(_){ }
+ return card(GD,'grid','ตารางมาตรฐานดาวทั้งดวง',tbl(['ดาว','ราศี',...cols],P10.filter(k=>N[k]!=null).map(k=>`<tr><td>${plx(k)} ${TN[k]}</td><td>${SN[sg(N[k])]}</td>${mk(stdFull(k,N[k]))}</tr>`))+`<p>${sum.filter(x=>x[1].length).map(([c,ks])=>H().tag(c+' '+ks.map(k=>TN[k]).join(' '),['ประ','นิจ'].includes(c)?B:G)).join(' ')}</p>`)+tn; }
+function tChain(X){ const {card,tbl,HN,SN,HM,sg,tag,GD,G,B,fdtm,left,ageAt,DAY,posAt}=H(), TN=TNX(), N=X.N, T=posAll(X.T), c=chain(N,X.L,SEL), ct=chain(T,X.L,SEL);
+ const btn=[...Array(12)].map((_,i)=>`<button type="button" data-bhs="${i+1}" class="${SEL===i+1?'on':''}">${HN[i]}</button>`).join('');
+ let nx=''; if(c&&!['KE','UR'].includes(c.p)){ const k=c.p, st={MO:.25,SU:1,ME:1,VE:1,MA:2,JU:5,SA:5,RA:5}[k], hz={MO:30,SU:370,ME:370,VE:370,MA:740,JU:1500,SA:3000,RA:2200}[k]; const rows=[]; let t=X.T, s=sg(posAt(t)[k]);
+  while(t<X.T+hz*DAY&&rows.length<6){ const t2=t+st*DAY, s2=sg(posAt(t2)[k]); if(s2!==s){ let a=t,b=t2; for(let i=0;i<20&&b-a>6e4;i++){ const m=(a+b)/2; if(sg(posAt(m)[k])===s) a=m; else b=m; } const cc=chain({...T,[k]:s2*30+1},X.L,SEL); rows.push(`<tr class="ap8r" style="--c:${grade(cc.st)}"><td>${SN[s2]}</td><td>${chainTxt(cc,SEL)}</td><td>${fdtm(b)}</td><td>${left(b)}</td><td>${ageAt(b)}</td></tr>`); s=s2; } t=t2; }
+  nx=card(GD,'cal',`${TN[k]} เจ้าเรือน${HN[SEL-1]} จรย้ายราศี: จังหวะสองเปลี่ยนเมื่อไร`,tbl(['เข้าราศี','อ่านภพ','วันเวลา','นับถอยหลัง','อายุ'],rows)); }
+ const col=c&&c.st.some(x=>x[1]===B)?B:c&&c.st.some(x=>x[1]===G)?G:GD;
+ return `<div class="ap8src">${btn}</div>
+${card(col,'book',`จังหวะหนึ่งคือคำถาม จังหวะสองคือคำตอบ: ภพ${HN[SEL-1]}`,`<p>ภพ${HN[SEL-1]} คือเรื่อง${HM[SEL]} (ราศี${SN[(X.L+SEL-1)%12]}) เจ้าเรือนคือ ${c?plx(c.p)+' '+TN[c.p]:'—'}</p><p style="font-size:15px">${chainTxt(c,SEL)}</p>${ct?`<p>${tag('ดาวจรตอนนี้','#4aa3ff')} ${chainTxt(ct,SEL)}</p>`:''}<p class="note">วิธีของ ศ.ดุสิต: อยากรู้เรื่องใด จับดาวเจ้าเรือนของภพนั้นมาอ่าน (จังหวะหนึ่ง) ดูว่าไปสถิตภพใดและได้มาตรฐานอะไร แล้วติดตามดาวเจ้าเรือนของราศีที่ดาวนั้นไปอยู่ (จังหวะสอง) เช่น ตนุ (ประ)–กดุมพะ–ปุตตะ</p>`)}
+${nx}`; }
+const TABS=[['house','home','ครบ ๑๒ ภพ'],['planet','orbit','ครบ ๑๐ ดาว'],['std','grid','มาตรฐานและตนุเศษ'],['chain','book','จังหวะหนึ่ง–สอง']];
+function body(X){ const {ic,GD}=H(); let w=''; try{ w=`<div class="ap8w" style="max-width:480px;margin:0 auto">${wheelF({id:'bh8w',natal:X.N,transit:X.TR,retro:{},retroT:{},mark:{},lagSign:X.L,center:['ครบทุกภพ',''],tanu:X.tanu,L:{}})}</div>`; }catch(e){}
+ return `${w}<div class="kh8tabs">${TABS.map(([k,i,t])=>`<button type="button" data-bht="${k}" class="${TAB===k?'on':''}">${ic(i,TAB===k?GD:null,20)}<span>${t}</span></button>`).join('')}</div>${({house:tHouse,planet:tPlanet,std:tStd,chain:tChain})[TAB](X)}`; }
+function render(){ const out=document.getElementById('bh399Out'); if(!out||!window.AP389) return; H().css('bh399Out'); if(!document.getElementById('kh-bh399Out')){ const kc=document.getElementById('kh358css'); if(kc){ const st=document.createElement('style'); st.id='kh-bh399Out'; st.textContent=kc.textContent.split('#kh358Out ').join('#bh399Out ')+'#bh399Out .ap8w svg{width:100%;height:auto}'; document.head.appendChild(st); } }
+ let X={}; try{ X=H().ctx(); }catch(e){} let b=''; try{ b=X.N?body(X):'<p class="note">ผูกดวงก่อน แล้วกลับมาที่หน้านี้</p>'; }catch(e){ console.error(e); b='<p class="note">คำนวณไม่สำเร็จ</p>'; }
+ const {ic,GD}=H(); out.innerHTML=`<h3 class="kh8H">${ic('grid',GD,24)} ครบทุกภพ ทุกดาว ทุกมาตรฐาน</h3><p class="note">ภาพรวมทั้งดวงในหน้าเดียว ทั้งดวงเดิมและดาวจร พร้อมวิธีอ่านภพแบบจังหวะหนึ่ง–สอง</p>`+b; }
+document.addEventListener('click',ev=>{ const t=ev.target.closest&&ev.target.closest('#bh399Out [data-bht],#bh399Out [data-bhs]'); if(!t) return; if(t.dataset.bht) TAB=t.dataset.bht; if(t.dataset.bhs){ SEL=+t.dataset.bhs; TAB='chain'; } const y=scrollY; render(); scrollTo(0,y); });
+return {render};
+})();
