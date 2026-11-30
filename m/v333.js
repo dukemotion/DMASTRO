@@ -8783,7 +8783,7 @@ function makeMode(k){ const ID=k.toLowerCase()+'387', OUT=ID+'Out', PRE='px'+k.t
 <ul class="px8l">${n.why.map(([c,t])=>`<li><i style="background:${c}"></i>${t}</li>`).join('')}<li><i style="background:${GD}"></i>เรื่องของภพนี้: ${HT[n.h-1]}</li>${n.lords.length?`<li><i style="background:${A}"></i>เป็นเจ้าเรือนภพ${n.lords.map(h=>HN[h-1]).join(' และ ')} นำเรื่อง${n.lords.map(h=>HT[h-1].split(' ')[0]).join(' ')}มาสู่${HT[n.h-1].split(' ')[0]}</li>`:''}${n.la?`<li><i style="background:${A}"></i>${n.la}ลัคนา</li>`:''}</ul>`)}
 ${tx!=null?card(tv[0],'orbit','ดาว'+TN[k]+'จรตอนนี้',`<p class="px8big">ราศี${SN[ts]} ${fmD(tx)} · ภพ${HN[th-1]} (${td(th)})${rt?' '+tag('พักร์ (ถอยหลัง)',Y):''}</p><p>${tag(tv[1],tv[0])} ${tst?tag(tst,good(tst)?G:bad(tst)?B:GR):''} ${tier?tag(tier[1],tier[2]):''}</p>
 <ul class="px8l"><li><i style="background:${tq[0]>0?G:tq[0]<0?B:Y}"></i>${tq[1]}</li><li><i style="background:${GD}"></i>ช่วงนี้${TN[k]}กระตุ้นเรื่อง${HT[th-1]}</li>${seg&&seg.b?`<li><i style="background:${A}"></i>ย้ายราศี ${fdtm(seg.b)} (${left(seg.b)})</li>`:''}</ul>`):''}</div>
-${k==='KE'?keSec(X):''}${window.AP389&&AP389.zsCard?AP389.zsCard(k,OUT)+AP389.mhcCard(k,OUT)+(k==='JU'?AP389.juCard(OUT):'')+(k==='MA'?AP389.maCard(OUT):'')+(k==='UR'?AP389.urCard(OUT):'')+(k==='VE'?AP389.vgCard('VE',OUT):'')+(['SA','JU','UR'].includes(k)?AP389.bigCard(k,OUT):''):''}${window.DC385&&DC385.plCard?DC385.plCard(k,OUT):''}${LRD[(X.L+11)%12]===k?vnSec(X,true):''}${pmSection(k,X,true)}${txSection(k,X,false)}${card(GD,'link','ตำราที่เกี่ยวกับดาว'+TN[k]+'ในระบบ',rel(true))}`; }
+${k==='KE'?keSec(X):''}${window.AP389&&AP389.zsCard?AP389.zsCard(k,OUT)+AP389.mhcCard(k,OUT)+(k==='JU'?AP389.juCard(OUT):'')+(k==='MA'?AP389.maCard(OUT):'')+(k==='UR'?AP389.urCard(OUT):'')+(k==='VE'?AP389.vgCard('VE',OUT):'')+(k==='SA'&&window.SA401?SA401.card(OUT):'')+(['SA','JU','UR'].includes(k)?AP389.bigCard(k,OUT):''):''}${window.DC385&&DC385.plCard?DC385.plCard(k,OUT):''}${LRD[(X.L+11)%12]===k?vnSec(X,true):''}${pmSection(k,X,true)}${txSection(k,X,false)}${card(GD,'link','ตำราที่เกี่ยวกับดาว'+TN[k]+'ในระบบ',rel(true))}`; }
  function tNat(){ const PKk=PK[k], rows=SN.map((s,i)=>{ const d=sd(k,i*30+15); return [i,d]; }), sp=rows.filter(r=>r[1]);
   const pairs=ALL.filter(o=>o!==k).map(o=>[o,pmOf(k,o)]).filter(p=>p[1]);
   const sys=[['ไทย','#e8743b',`เลข ${PN[k]} ${PKk.nt}เคราะห์ ธาตุ${PKk.el} · ${PKk.kw}`],['ตะวันตก','#4aa3ff',PKk.w],['ภารตะ','#9a6bd1',PKk.in]];
@@ -9969,4 +9969,33 @@ ${card(GD,'cal','ดาวจรที่เกี่ยวกับภพแห
  if(!document.getElementById('ay400css')){ const st=document.createElement('style'); st.id='ay400css'; st.textContent=`#ay400Out .ay4s{display:flex;gap:16px;align-items:center;flex-wrap:wrap}#ay400Out .ay4g{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;max-width:360px}#ay400Out .ay4d{aspect-ratio:1;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;border:1px solid var(--line);opacity:.5}#ay400Out .ay4d.on{opacity:1;background:rgba(47,170,90,.18);border-color:#2faa5a;color:#2faa5a;font-weight:700}#ay400Out .ap8w{max-width:520px;margin:0 auto}#ay400Out .ap8w svg{width:100%;height:auto}`; document.head.appendChild(st); }
 }
 return {render,an};
+})();
+
+window.SA401=(()=>{
+const H=()=>window.AP389.H;
+function card(OUT){ let X=null; try{ X=H().ctx(); }catch(e){} if(!X||!X.N) return ''; const {ic,card:cd,tbl,tag,pl,G,B,Y,GD,GR,td,fdt,left,ageAt,sg,cnt,SN,HN,TN,posAt}=H();
+ const N=X.N, L=X.L, sS=sg(N.SA), hS=cnt(L,sS), S=k=>N[k]!=null?sg(N[k]):null, d=k=>S(k)==null?null:cnt(sS,S(k));
+ const KEN=[1,4,7,10].includes(hS), DIG=sS===9||sS===10?'เกษตร':sS===6?'อุจ':'';
+ const shasha=KEN&&DIG, half=!shasha&&(KEN||DIG);
+ const out=[];
+ out.push(cd(shasha?G:half?Y:GD,'ok','ศศะโยค (หนึ่งในปัญจมหาบุรุษโยค)',`<p>${pl('SA')} เสาร์อยู่ราศี${SN[sS]} ภพ${HN[hS-1]} ${DIG?tag(DIG,G):''} ${KEN?tag('เรือนเกณฑ์',G):''} · ${shasha?tag('เข้าเกณฑ์ศศะโยค',G):tag(half?'เข้าครึ่งเดียว':'ไม่เข้า',half?Y:GR)}</p>
+<p>${shasha?'เสาร์ได้ตำแหน่งที่มีกำลังและอยู่เรือนเกณฑ์ ตำราว่าส่งให้ขึ้นสู่ความสำเร็จ เป็นผู้นำ ปกครองคนหมู่มาก เด็ดขาด และมั่นคงด้วยทรัพย์สิน บาปเคราะห์ที่อยู่ถูกที่ให้คุณทางโลกไม่แพ้ศุภเคราะห์':half?(DIG?`เสาร์มีกำลัง (${DIG}) แต่ไม่อยู่เรือนเกณฑ์ ความหนักแน่นมีอยู่ แต่ยังไม่ถึงขั้นศศะโยค`:'เสาร์อยู่เรือนเกณฑ์ แต่ไม่ใช่ราศีเกษตรหรืออุจ ได้ความอดทนเป็นหลักค้ำ แต่ยังไม่ถึงขั้นศศะโยค'):'เงื่อนไขคือเสาร์อยู่ราศีมกร กุมภ์ (เกษตร) หรือตุลย์ (อุจ) และอยู่ภพตนุ พันธุ ปัตนิ หรือกัมมะ'}</p>`));
+ const rel=[]; const jd=d('JU'); if(jd!=null&&[1,5,9,7].includes(jd)) rel.push([G,'พฤหัสบดี',jd===1?'กุมกัน':jd===7?'เล็งกัน':'ตรีโกณกัน','ปัญญากับการลงมือเป็นเรื่องเดียวกัน ขยัน มีหลักการและจริยธรรมกำกับ บริหารงานหรือองค์กรใหญ่ได้สำเร็จ']);
+ if(d('RA')===1) rel.push([B,'ราหู','กุมกัน','ถ้าขาดดาวดีช่วยกำกับ เสาร์จะกลายเป็นความทะเยอทะยานผิดทาง คิดการใหญ่แบบปกปิด กล้าเสี่ยงในเรื่องที่หมิ่นเหม่ต่อกฎหมาย ควรยึดความโปร่งใสเป็นหลัก']);
+ if(d('MO')===1) rel.push([Y,'จันทร์','กุมกัน','ความหนักของเสาร์ครอบอารมณ์ คิดมาก เก็บกด แบกภาระครอบครัวไว้คนเดียว แต่อีกด้านคือรอบคอบ ละเอียด รู้จักเก็บรักษาทรัพย์ ไม่ยอมเสียเปรียบง่าย']);
+ out.push(cd(GD,'grid','ดาวที่มาประสมกับเสาร์ กำหนดทิศทางของอำนาจเสาร์',rel.length?tbl(['ดาว','สัมพันธ์','ผล'],rel.map(r=>`<tr class="ap8r" style="--c:${r[0]}"><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`)):'<p class="note">ดวงนี้เสาร์ไม่ได้กุมหรือสัมพันธ์ใกล้กับพฤหัสบดี ราหู หรือจันทร์ ให้อ่านตามธรรมชาติเดิมของเสาร์ คืออดทน ประหยัด ระมัดระวัง และสันโดษ</p>'));
+ const wet=['MO','VE'].filter(k=>S(k)!=null&&[1,7].includes(d(k))), dry=[1,6,8].includes(hS)&&!wet.length;
+ out.push(cd(dry?B:G,'sun','ธาตุของเสาร์กับร่างกาย',`<div class="ap8tw"><table class="ap8tb"><tr><th>ระบบ</th><th>ธาตุของเสาร์</th><th>ลักษณะ</th></tr><tr><td>โหราศาสตร์ไทย</td><td>ไฟสุมขอน</td><td>ไฟคุกรุ่นใต้ขี้เถ้า ค่อยๆ เผาจากภายในอย่างช้าๆ</td></tr><tr><td>โหราศาสตร์พระเวท</td><td>ลม (วาตะ)</td><td>แห้ง เย็น หยาบ หดเกร็ง</td></tr></table></div>
+<p>ทั้งสองระบบไม่ขัดกัน ผลต่อร่างกายคือดึงความชุ่มชื้นออก เสาร์คุมกระดูก ข้อต่อ และเส้นเอ็น โดยมีจันทร์และศุกร์ (ธาตุน้ำ) หล่อเลี้ยงให้ยืดหยุ่น</p>
+<p>${pl('SA')} เสาร์อยู่ภพ${HN[hS-1]} · ${dry?tag('เสาร์เบียนภพสำคัญโดยไม่มีดาวธาตุน้ำกำกับ',B):[1,6,8].includes(hS)?tag('อยู่ภพสำคัญแต่มี'+wet.map(k=>TN[k]).join(' ')+'ช่วยกำกับ',G):tag('ไม่อยู่ตนุ อริ หรือมรณะ',G)}</p>
+${dry?'<p>ตำราว่าร่างกายมีแนวโน้มแห้งจากภายใน ผิวแห้ง เลือดลมเดินไม่สะดวก เส้นเอ็นตึง ข้อเสื่อม ที่แพทย์แผนไทยเรียกว่าโรคเส้นโรคลม และระบบขับถ่าย เช่น ท้องผูกเรื้อรัง ควรเน้นดื่มน้ำ อาหารกากใย ยืดเหยียดสม่ำเสมอ และตรวจสุขภาพตามรอบ</p>':''}<p class="note">เป็นแนวทางดูแลตัวตามตำรา ไม่ใช่การวินิจฉัยโรค</p>`));
+ // ดาวจร
+ const now=Date.now(), D=864e5, sJ=S('JU'); const C=[['เสาร์จรกุมหรือเล็งลัคนา',s=>s===L||s===(L+6)%12],['เสาร์จรกุมหรือเล็งพฤหัสบดีเดิม',s=>sJ!=null&&(s===sJ||s===(sJ+6)%12)]]; const W=[];
+ C.forEach(([t,f])=>{ let on=null,c=0; for(let i=0;i<=2600;i+=3){ const tt=now+i*D; let s; try{ s=sg(posAt(tt).SA); }catch(e){ break; } const ok=f(s); if(ok&&on==null) on=tt; if(!ok&&on!=null){ W.push({t,a:on,b:tt}); on=null; if(++c>=2) break; } } if(on!=null) W.push({t,a:on,b:null}); });
+ W.sort((a,b)=>a.a-b.a);
+ const trR=W.map(o=>{ const cur=o.a<=now&&(!o.b||o.b>now); return `<tr class="ap8r" style="--c:${cur?B:Y}"><td>${o.t}</td><td>${cur?tag('กำลังเป็นอยู่',B):fdt(o.a)+'<br><small>'+left(o.a)+'</small>'}</td><td>${o.b?fdt(o.b)+(cur?'<br><small>'+left(o.b)+'</small>':''):'-'}</td><td>${ageAt(o.a)}</td></tr>`; });
+ out.push(cd(Y,'cal','ช่วงเสาร์จรมากระทบดวง (ราว ๗ ปีข้างหน้า)',(W.length?tbl(['ช่วง','เริ่ม','สิ้นสุด','อายุตอนเริ่ม'],trR):'<p class="note">ไม่พบช่วงเสาร์จรกุมหรือเล็งลัคนาและพฤหัสบดีเดิมในระยะนี้</p>')+'<p>ตำรามักว่าเสาร์จรทับหรือเล็งลัคนา หรือกระทบพฤหัสบดีเดิม คือช่วงพลัดพราก เสียทรัพย์ หรือเจ็บป่วย ถ้าอ่านแบบธาตุ พฤหัสบดีคือการขยายตัว เสาร์คือการหดตัวและคัดกรอง สิ่งที่ขยายเกินตัวหรือเสื่อมอยู่ก่อนจะถูกบีบให้แตกหรือตัดทิ้ง ถ้าพื้นดวงแข็งและไม่ประมาท เสาร์แค่ตัดสิ่งไร้ประโยชน์ออก พ้นช่วงแล้วรากฐานจะมั่นคงกว่าเดิม</p>'));
+ out.push(`<p class="note">ที่มา: ถอดความจากบทความ "เสาร์" ของ ธีรพร เพชรกำแพง สำนักวัดบางกร่าง นนทบุรี (กลุ่มสมุดจดดวง ๒๕๕๓) · ระบบเขียนใหม่ ตัดส่วนประกาศรับบริจาคออก · การพยากรณ์เสาร์ควรดูหน้าที่จริงในฐานะผู้วางโครงสร้าง ผู้ทดสอบความอดทน และผู้รักษาสมดุล ไม่ใช่ตัดสินดีร้ายแบบผิวเผิน</p>`);
+ return `<div class="sa401">${out.join('')}</div>`; }
+return {card};
 })();
