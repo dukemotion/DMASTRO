@@ -9898,3 +9898,75 @@ function render(){ const out=document.getElementById('bh399Out'); if(!out||!wind
 document.addEventListener('click',ev=>{ const t=ev.target.closest&&ev.target.closest('#bh399Out [data-bht],#bh399Out [data-bhs],#bh399Out [data-bhq]'); if(!t) return; if(t.dataset.bht) TAB=t.dataset.bht; if(t.dataset.bhq){ SEL=+t.dataset.bhq; } if(t.dataset.bhs){ SEL=+t.dataset.bhs; TAB='chain'; } const y=scrollY; render(); scrollTo(0,y); });
 return {render};
 })();
+
+window.AY400=(()=>{
+const H=()=>window.AP389.H;
+const LORD=['MA','VE','ME','MO','SU','ME','VE','MA','JU','SA','SA','JU'], EX={SU:0,MO:1,MA:9,ME:5,JU:3,VE:11,SA:6}, K7=['SU','MO','MA','ME','JU','VE','SA'];
+const NKL=['KE','VE','SU','MO','MA','RA','JU','SA','ME'];
+const HN=['ตนุ','กดุมภะ','สหัชชะ','พันธุ','ปุตตะ','อริ','ปัตนิ','มรณะ','ศุภะ','กัมมะ','ลาภะ','วินาศน์'];
+function an(X){ const {sg,cnt}=H(), N=X.N, L=X.L, S=k=>sg(N[k]), h=k=>cnt(L,S(k)), lord=n=>LORD[(L+n-1)%12];
+ const el=((N.MO-N.SU)%360+360)%360, wax=el<180, bright=el>=72&&el<=288;
+ const BEN=['JU','VE','ME'].concat(wax?['MO']:[]), MAL=['SA','MA','SU','RA','KE'];
+ const own=k=>LORD[S(k)]===k, ex=k=>EX[k]===S(k), deb=k=>EX[k]!=null&&(EX[k]+6)%12===S(k), kend=n=>[1,4,7,10].includes(n);
+ const strong=k=>ex(k)||own(k)||(kend(h(k))&&!deb(k));
+ const aspS=(k,t)=>{ const d=cnt(S(k),t); return d===7||(k==='MA'&&(d===4||d===8))||(k==='JU'&&(d===5||d===9))||(k==='SA'&&(d===3||d===10)); };
+ const inf=(t,list,ex0)=>list.filter(k=>k!==ex0&&N[k]!=null&&(S(k)===t||aspS(k,t)));
+ const benOn=(k)=>inf(S(k),BEN,k), satOn=k=>k!=='SA'&&(S('SA')===S(k)||aspS('SA',S(k)));
+ const L1=lord(1),L5=lord(5),L6=lord(6),L8=lord(8),L9=lord(9),L10=lord(10),L12=lord(12);
+ const sgnH=n=>(L+n-1)%12, nm=k=>H().TN[k], hn=k=>'ภพ'+HN[h(k)-1];
+ const lagNak=NKL[Math.floor((((N.LA!=null?N.LA:L*30+15)%360+360)%360)/(360/27))%9], navL=LORD[Math.floor((((N.LA!=null?N.LA:L*30+15)%360+360)%360)/(30/9))%12];
+ const lagAff=MAL.some(k=>N[k]!=null&&S(k)===L);
+ const R=[
+ [1,'เสาร์อยู่ภพมรณะ',h('SA')===8,`เสาร์อยู่${hn('SA')}${h('SA')===8&&[6,12].includes(h(L8))?' และเจ้าเรือนมรณะอยู่ภพอริหรือวินาศน์ ยิ่งหนุน':''}`],
+ [2,'เสาร์อุจจ์ เกษตร หรืออยู่ราศีของดาวมิตร',ex('SA')||own('SA')||['ME','VE'].includes(LORD[S('SA')]),`เสาร์อยู่ราศี${H().SN[S('SA')]} เจ้าราศีคือ${nm(LORD[S('SA')])}`],
+ [3,'เจ้าเรือนมรณะอยู่ภพมรณะ อุจจ์ มีกำลัง หรือได้แสงศุภเคราะห์',h(L8)===8||ex(L8)||strong(L8)||benOn(L8).length>0,`เจ้าเรือนมรณะคือ${nm(L8)} อยู่${hn(L8)}${benOn(L8).length?' ได้แสงจาก'+benOn(L8).map(nm).join(' '):''}`],
+ [4,'เจ้าเรือนมรณะอยู่ภพเกณฑ์จากปุตตะหรือศุภะ และศุภเคราะห์กุมหรือส่องถึง',[5,8,11,2,9,12,3,6].includes(h(L8))&&benOn(L8).length>0,`${nm(L8)} อยู่${hn(L8)}`],
+ [5,'เจ้าเรือนมรณะอยู่สหัชชะหรือลาภะ ในเรือนศุภเคราะห์ และได้แสงศุภเคราะห์',[3,11].includes(h(L8))&&['JU','VE','ME','MO'].includes(LORD[S(L8)])&&benOn(L8).length>0,`${nm(L8)} อยู่${hn(L8)}`],
+ [6,'เจ้าเรือนศุภะและกัมมะอยู่ภพตนุ',h(L9)===1&&h(L10)===1,`เจ้าศุภะ ${nm(L9)} อยู่${hn(L9)} · เจ้ากัมมะ ${nm(L10)} อยู่${hn(L10)}`],
+ [7,'จันทร์มีกำลัง มีศุภเคราะห์กุมหรือส่องถึง',(bright||ex('MO')||own('MO'))&&benOn('MO').length>0,`จันทร์${bright?'สว่าง (ใกล้เพ็ญ)':'แสงน้อย'}${benOn('MO').length?' ได้แสงจาก'+benOn('MO').map(nm).join(' '):''}`],
+ [8,'เจ้าเรือนตนุและมรณะต่างเป็นเกษตร',own(L1)&&own(L8),`${nm(L1)} ${own(L1)?'เกษตร':'ไม่เกษตร'} · ${nm(L8)} ${own(L8)?'เกษตร':'ไม่เกษตร'}`],
+ [9,'เจ้าเรือนตนุและกัมมะต่างเป็นเกษตร',own(L1)&&own(L10),`${nm(L1)} ${own(L1)?'เกษตร':'ไม่เกษตร'} · ${nm(L10)} ${own(L10)?'เกษตร':'ไม่เกษตร'}`],
+ [10,'เจ้าเรือนตนุและมรณะอยู่อริหรือวินาศน์ ได้แสงศุภเคราะห์',[6,12].includes(h(L1))&&[6,12].includes(h(L8))&&(benOn(L1).length+benOn(L8).length)>0,`${nm(L1)} ${hn(L1)} · ${nm(L8)} ${hn(L8)}`],
+ [11,'เจ้าเรือนตนุ มรณะ กัมมะ มีกำลัง ได้ศุภเคราะห์ ไม่มีเสาร์ร่วม',[L1,L8,L10].every(k=>strong(k)&&benOn(k).length>0&&!satOn(k)),`${[L1,L8,L10].map(k=>nm(k)+(strong(k)?' มีกำลัง':' กำลังน้อย')).join(' · ')}`],
+ [12,'เจ้าเรือนตนุและกัมมะส่องถึงเจ้าเรือนปุตตะ',[L1,L10].every(k=>k===L5||S(k)===S(L5)||aspS(k,S(L5))),`เจ้าปุตตะคือ${nm(L5)} อยู่${hn(L5)}`],
+ [13,'เจ้าเรือนตนุและกัมมะอยู่ภพเกณฑ์',kend(h(L1))&&kend(h(L10)),`${nm(L1)} ${hn(L1)} · ${nm(L10)} ${hn(L10)}`],
+ [14,'เจ้าเรือนกัมมะอุจจ์ในภพปุตตะ',ex(L10)&&h(L10)===5,`${nm(L10)} อยู่${hn(L10)}${ex(L10)?' อุจจ์':''}`],
+ [15,'เจ้าเรือนตนุและศุภะร่วมกันในตนุ ได้แสงเจ้าเรือนปุตตะ',h(L1)===1&&h(L9)===1&&(S(L5)===L||aspS(L5,L)),`${nm(L1)} ${hn(L1)} · ${nm(L9)} ${hn(L9)}`],
+ [16,'ศุภเคราะห์อยู่ภพพันธุและมรณะ ได้แสงพฤหัสบดี',[4,8].every(n=>BEN.some(k=>h(k)===n))&&[4,8].every(n=>S('JU')===sgnH(n)||aspS('JU',sgnH(n))),`ศุภเคราะห์ในพันธุ ${BEN.filter(k=>h(k)===4).map(nm).join(' ')||'ไม่มี'} · ในมรณะ ${BEN.filter(k=>h(k)===8).map(nm).join(' ')||'ไม่มี'}`],
+ [17,'ดาวทั้งเจ็ดอยู่ในสหัชชะ พันธุ และมรณะ',K7.every(k=>[3,4,8].includes(h(k))),`${H().td(K7.filter(k=>[3,4,8].includes(h(k))).length)} ใน ๗ ดวงอยู่ในสามภพนี้`],
+ [18,'เจ้าเรือนอริและวินาศน์อยู่ภพตนุ',h(L6)===1&&h(L12)===1,`${nm(L6)} ${hn(L6)} · ${nm(L12)} ${hn(L12)}`],
+ [19,'เจ้าเรือนวินาศน์มีกำลัง มีศุภเคราะห์กุมหรือส่องถึง',strong(L12)&&benOn(L12).length>0,`${nm(L12)} อยู่${hn(L12)}${strong(L12)?' มีกำลัง':''}`],
+ [20,'ลัคนา เจ้าเรือนตนุ นักษัตร นวางศ์ เสาร์ จันทร์ ล้วนดี',!lagAff&&strong(L1)&&!deb(lagNak in EX?lagNak:'RA')&&!deb(navL)&&strong('SA')&&(bright||ex('MO')||own('MO')),`ลัคนา${lagAff?'มีบาปเคราะห์':'ไม่มีบาปเคราะห์'} · ${nm(L1)}${strong(L1)?' มีกำลัง':' กำลังน้อย'} · เสาร์${strong('SA')?' มีกำลัง':' กำลังน้อย'} · จันทร์${bright?' สว่าง':' แสงน้อย'}`]];
+ const KEY=[['ลัคนา',null,`ราศี${H().SN[L]}`],['เจ้าเรือนตนุ',L1],['เจ้าเรือนมรณะ',L8],['เสาร์ (อายุษการกะ)','SA'],['จันทร์','MO'],['เจ้าเรือนกัมมะ',L10]].map(([t,k,x])=>({t,k,x:x||`${nm(k)} ราศี${H().SN[S(k)]} ${hn(k)}`,st:k?(ex(k)?['อุจจ์',H().G]:own(k)?['เกษตร',H().G]:deb(k)?['นิจ',H().B]:strong(k)?['ภพเกณฑ์',H().G]:['ปกติ',H().GR]):null}));
+ return {R,KEY,L8,h8s:sgnH(8),L}; }
+function tr(X,A){ const {sg,posAt}=H(), now=Date.now(), D=864e5, out=[]; const L=A.L, s8=A.h8s;
+ const C=[['JU',(s)=>s===s8||[4,6,8].includes(((s8-s)%12+12)%12),'พฤหัสบดีจรส่องหรือกุมภพมรณะ','ศุภเคราะห์ใหญ่หนุนภพแห่งความยืนยาว ช่วงฟื้นตัวและต่ออายุให้เรื่องเดิม',H().G],
+  ['JU',(s)=>s===L||[4,6,8].includes(((L-s)%12+12)%12),'พฤหัสบดีจรส่องหรือกุมลัคนา','ตัวตนและสุขภาพได้กำลังหนุน',H().G],
+  ['SA',(s)=>s===s8,'เสาร์จรเข้าภพมรณะ','ช่วงที่ตำราให้ระวังสุขภาพและความเหนื่อยล้า ควรตรวจสุขภาพตามรอบ',H().B]];
+ C.forEach(([k,f,t,d,c])=>{ let on=null; for(let i=0;i<=1460;i+=2){ const tt=now+i*D; let s; try{ s=sg(posAt(tt)[k]); }catch(e){ break; } const ok=f(s); if(ok&&on==null) on=tt; if(!ok&&on!=null){ out.push({t,d,c,a:on,b:tt}); on=null; if(out.filter(o=>o.t===t).length>=2) break; } } if(on!=null) out.push({t,d,c,a:on,b:null}); });
+ return out.sort((a,b)=>a.a-b.a); }
+function render(){ const out=document.getElementById('ay400Out'); if(!out||!window.AP389) return; H().css('ay400Out'); let X=null; try{ X=H().ctx(); }catch(e){}
+ const {ic,card,tbl,tag,pl,G,B,GD,GR,td,fdt,left,ageAt}=H();
+ if(!X||!X.N){ out.innerHTML=`<h3 class="kh8H">${ic('sun',GD,24)} ทีรฆายุโยค</h3><p class="note">ผูกดวงก่อน แล้วกลับมาที่หน้านี้</p>`; return; }
+ let A; try{ A=an(X); }catch(e){ console.error(e); out.innerHTML='<p class="note">คำนวณไม่สำเร็จ</p>'; return; }
+ const met=A.R.filter(r=>r[2]), n=met.length, pct=Math.round(n/20*100);
+ let w=''; try{ w=`<div class="ap8w">${wheelF({id:'ay4w',natal:X.N,transit:X.T,retro:{},retroT:{},mark:{},lagSign:X.L,center:['ทีรฆายุ','โยค'],tanu:X.tanu,L:{}})}</div>`; }catch(e){}
+ const ring=`<svg viewBox="0 0 120 120" width="120" height="120" style="width:120px!important;height:120px!important;flex:none"><circle cx="60" cy="60" r="50" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width="12"/><circle cx="60" cy="60" r="50" fill="none" stroke="${n?G:GR}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${(314*n/20).toFixed(1)} 314" transform="rotate(-90 60 60)"><animate attributeName="stroke-dasharray" from="0 314" to="${(314*n/20).toFixed(1)} 314" dur="1.2s" fill="freeze"/></circle><text x="60" y="58" text-anchor="middle" font-size="30" font-weight="700" fill="currentColor">${td(n)}</text><text x="60" y="80" text-anchor="middle" font-size="12" fill="currentColor" opacity=".6">จาก ๒๐ เกณฑ์</text></svg>`;
+ const grid=`<div class="ay4g">${A.R.map(r=>`<span class="ay4d${r[2]?' on':''}" title="${r[0]}. ${r[1]}">${td(r[0])}</span>`).join('')}</div>`;
+ const rows=A.R.map(r=>`<tr class="ap8r" style="--c:${r[2]?G:GR}"><td style="text-align:center">${td(r[0])}</td><td><b>${r[1]}</b><br><small style="opacity:.75">${r[3]}</small></td><td style="text-align:center">${r[2]?tag('เข้าเกณฑ์',G):tag('ไม่เข้า',GR)}</td></tr>`);
+ const keyT=tbl(['องค์ประกอบ','ตำแหน่ง','สภาพ'],A.KEY.map(o=>`<tr><td>${o.k?pl(o.k)+' ':''}${o.t}</td><td>${o.x}</td><td>${o.st?tag(o.st[0],o.st[1]):'-'}</td></tr>`));
+ let T=[]; try{ T=tr(X,A); }catch(e){ console.error(e); }
+ const now=Date.now(); const trR=T.map(o=>{ const cur=o.a<=now&&(!o.b||o.b>now); return `<tr class="ap8r" style="--c:${o.c}"><td><b>${o.t}</b><br><small style="opacity:.75">${o.d}</small></td><td>${cur?tag('กำลังเป็นอยู่',o.c):fdt(o.a)}<br><small>${cur?'':left(o.a)}</small></td><td>${o.b?fdt(o.b):'-'}</td><td>${ageAt(o.a)}</td></tr>`; });
+ out.innerHTML=`<h3 class="kh8H">${ic('sun',GD,24)} ทีรฆายุโยค เกณฑ์ชะตาอายุยืน</h3>
+<p class="note">โหราศาสตร์ภารตะแบ่งอายุขัยเป็นสามระดับ และมีโยคที่ส่งเสริมความยืนยาวของชีวิต ๒๐ ประการ ตรวจจากลัคนา เจ้าเรือนตนุ ภพมรณะ เจ้าเรือนมรณะ เสาร์ (ดาวการกะแห่งอายุ) จันทร์ และเจ้าเรือนกัมมะ หน้านี้ตรวจว่าดวงเข้าเกณฑ์เสริมข้อใดบ้าง ไม่ใช่การทำนายอายุ</p>
+${w}
+${card(n?G:GD,'ok','ผลรวมเกณฑ์ส่งเสริม',`<div class="ay4s">${ring}<div><p style="margin:0 0 6px">ดวงนี้เข้าเกณฑ์ทีรฆายุโยค <b style="color:${n?G:'inherit'}">${td(n)} ประการ</b> (${td(pct)}%)</p>${grid}<p class="note" style="margin-top:6px">${n>=4?'เข้าหลายเกณฑ์ ตำราถือว่าพื้นดวงหนุนความทนทานของชีวิต':n?'มีเกณฑ์หนุนบางส่วน':'ไม่เข้าเกณฑ์เสริมโดยตรง ตำราให้ดูองค์ประกอบอื่นประกอบ เช่น เกณฑ์ล้างวิบัติ'}</p></div></div>`)}
+${card(GD,'grid','องค์ประกอบหลักที่ใช้พิจารณา',keyT)}
+${card(GD,'book','ตรวจครบ ๒๐ เกณฑ์',tbl(['ข้อ','เกณฑ์และสภาพในดวง','ผล'],rows))}
+${card(GD,'cal','ดาวจรที่เกี่ยวกับภพแห่งอายุ (๔ ปีข้างหน้า)',T.length?tbl(['ช่วง','เริ่ม','สิ้นสุด','อายุตอนเริ่ม'],trR):'<p class="note">ไม่พบช่วงสำคัญในระยะนี้</p>')}
+<p class="note">ข้อควรรู้: ใช้เจ้าราศีแบบภารตะ (กุมภ์เป็นของเสาร์) และตำแหน่งดาวจากระบบของแอป ซึ่งอาจต่างจากอายนางศ์ลาหิรีเล็กน้อย บางเกณฑ์ตรวจแบบย่อ เช่น ข้อ ๒๐ ใช้นักษัตรและนวางศ์ของลัคนาเฉพาะเรื่องดาวเจ้าไม่เป็นนิจ · ตำราเองย้ำว่าต้องดูทั้งดวงร่วมกับเกณฑ์ล้างวิบัติ (อริษฏะภังคะโยค) และความยืนยาวของชีวิตขึ้นกับพันธุกรรม สุขภาพ สิ่งแวดล้อม และการใช้ชีวิตด้วย</p>
+<p class="note">ที่มา: ถอดความจากบทความ "เกร็ดโหรภารตะ เกณฑ์ชะตาอายุยืน" ของ โหรชัยวัฒน์ สดชื่น (๓๐ พ.ย. ๒๕๖๙) ซึ่งสรุปจากหนังสือ The Astrology of Death ของ Richard Houck · ระบบเขียนคำอธิบายใหม่</p>`;
+ if(!document.getElementById('ay400css')){ const st=document.createElement('style'); st.id='ay400css'; st.textContent=`#ay400Out .ay4s{display:flex;gap:16px;align-items:center;flex-wrap:wrap}#ay400Out .ay4g{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;max-width:360px}#ay400Out .ay4d{aspect-ratio:1;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;border:1px solid var(--line);opacity:.5}#ay400Out .ay4d.on{opacity:1;background:rgba(47,170,90,.18);border-color:#2faa5a;color:#2faa5a;font-weight:700}#ay400Out .ap8w{max-width:520px;margin:0 auto}#ay400Out .ap8w svg{width:100%;height:auto}`; document.head.appendChild(st); }
+}
+return {render,an};
+})();
