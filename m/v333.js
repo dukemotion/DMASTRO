@@ -9267,22 +9267,37 @@ let KCC=null;
 function keTransit(X){ const key=Math.floor(X.T/864e5)+':'+X.L; if(KCC&&KCC.k===key) return KCC.v; const P=t=>{ try{ return posH(horaOf(new Date(t)),'KE'); }catch(_){ return null; } };
  const E=[]; let t=X.T, s=sg(P(t)); const s0=s; const end=X.T+730*DAY; while(t<end&&E.length<8){ const t2=t+DAY, p=P(t2); if(p==null) break; const s2=sg(p); if(s2!==s){ let a=t,b=t2; for(let i=0;i<20&&b-a>6e4;i++){ const m=(a+b)/2; if(sg(P(m))===s) a=m; else b=m; } E.push({s:s2,a:b}); s=s2; } t=t2; }
  for(let i=0;i<E.length;i++) E[i].b=E[i+1]?E[i+1].a:null; return (KCC={k:key,v:{s0,E}}).v; }
+const ZME2=['คิดเร็ว พูดเร็ว พูดตรงไปตรงมา ตัดสินใจไว กล้าได้กล้าเสีย ฉลาด มีอารมณ์ขัน โน้มน้าวเก่ง','คิดช้าแต่รอบคอบ พูดจริงทำจริง หนักแน่น เน้นข้อมูล เปิดรับความคิดใหม่','สมองไว เรียนรู้เร็ว พูดคล่อง ปรับตัวเก่ง ชอบสื่อสาร ติดตามข่าวสาร มีอารมณ์ขัน','ช่างสังเกต ความจำดี พูดนุ่มนวล มีเสน่ห์ สร้างความผูกพันกับคนใกล้ชิดได้ดี','พูดมีพลัง มั่นใจ วิสัยทัศน์กว้าง นำเสนอเก่ง รู้รอบด้าน ปลุกใจคนเก่ง','ละเอียด วิเคราะห์เก่ง มีเหตุผล เน้นข้อเท็จจริง แก้ปัญหาได้ดี เป็นระเบียบ','พูดประนีประนอม มีศิลปะในการพูด ชั่งน้ำหนักข่าวสารได้ดี เน้นความสมดุลและความเข้าใจกัน','ช่างสังเกต คิดลึก อ่านคนขาด พูดน้อยแต่เฉียบคม เข้าใจคน เป็นที่ปรึกษาที่ดี','คิดเชิงปรัชญา ลึกซึ้ง ถนัดกฎหมายหรือวิชาการ เป็นผู้ใหญ่ มักคิดการใหญ่','คิดเป็นระบบ วางแผนเก่ง จริงจัง มุ่งมั่น พูดน้อยแต่หนักแน่น เน้นผลลัพธ์มากกว่าคำพูด','ความคิดแปลกใหม่ ทันสมัย สร้างสรรค์ ชอบแลกเปลี่ยนความคิดและเข้าสังคม','จินตนาการสูง เข้าใจคนอื่น อารมณ์ศิลปะ สัญชาตญาณดี ชอบงานศิลปะและบันเทิง'];
+function meThink(N,X,s,h,mates){ const st=s===5?['อุจ + เกษตร',G,'โดดเด่นมาก ความคิดเป็นระบบและพูดได้ตรงจุด']:s===2?['เกษตร',G,'โดดเด่น พูดเก่งเป็นธรรมชาติ']:s===11?['นิจ',B,'ความคิดอ่อนไหว ใช้ใจมากกว่าเหตุผล ข้อดีในราศีนี้จะลดลง']:s===8?['ประ',B,'คิดใหญ่แต่ขาดรายละเอียด ระวังพูดเกินจริง']:['ปกติ',GR,'แสดงตามลักษณะราศีตามปกติ'];
+ const BENX=['JU','VE','MO'], MALX=['SA','MA','RA','KE','SU'];
+ const gm=mates.filter(x=>BENX.includes(x)), bm=mates.filter(x=>MALX.includes(x));
+ const comb=N.SU!=null&&Math.abs(((N.ME-N.SU)%360+540)%360-180)<14;
+ const goodH=[1,3,5,9,10,11].includes(h), badH=[6,8,12].includes(h);
+ let sc=50+(st[1]===G?20:st[1]===B?-20:0)+gm.length*8-bm.length*6+(goodH?8:badH?-8:0)-(comb?10:0); sc=Math.max(5,Math.min(95,sc));
+ const bar=`<div style="display:flex;align-items:center;gap:10px;margin:6px 0"><div style="flex:1;height:10px;border-radius:99px;background:rgba(127,127,127,.15);overflow:hidden"><div style="width:${sc}%;height:100%;border-radius:99px;background:${sc>=60?G:sc<40?B:Y};transition:width 1s"></div></div><b style="color:${sc>=60?G:sc<40?B:Y}">${td(sc)}</b></div>`;
+ const chips=ZME2[s].split(' ').map(t=>`<span class="ig4c" style="--c:#3fb6b0;display:inline-block;margin:2px">${t}</span>`).join('');
+ const fac=[[st[1],'มาตรฐานของพุธ',`ราศี${SN[s]} ${tag(st[0],st[1])} ${st[2]}`],[goodH?G:badH?B:GR,'ภพที่พุธอยู่',`ภพ${HN[h-1]} ${goodH?'ภพดี ความคิดได้ใช้งานเต็มที่':badH?'ภพเสีย ความคิดถูกบั่นทอนหรือใช้ในทางลับ':'ภพกลาง'}`],[gm.length?G:bm.length?B:GR,'ดาวที่ร่วม',mates.length?mates.map(x=>TNX[x]).join(' ')+(gm.length?' · ศุภเคราะห์ช่วยให้คำพูดนุ่มและเป็นที่รัก':'')+(bm.length?' · บาปเคราะห์ทำให้คำพูดแข็งหรือรีบร้อน':''):'ไม่มี พุธแสดงตามราศีเต็มที่'],[comb?B:G,'ใกล้อาทิตย์',comb?'พุธอัสดงคต ความคิดถูกอัตตาครอบ ฟังคนอื่นน้อยลง':'ไม่อัสดงคต']];
+ return `<div style="margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:14px"><b>${ic('book',GD,16)} วิธีคิดและการพูด · พุธในราศี${SN[s]}</b><p style="margin:6px 0">${chips}</p>
+<p style="margin:8px 0 2px"><small>ความโดดเด่นของความคิดและการพูดในดวงนี้ (ประเมินคร่าวๆ)</small></p>${bar}
+${tbl(['ปัจจัย','ในดวงนี้'],fac.map(f=>`<tr class="ap8r" style="--c:${f[0]}"><td>${f[1]}</td><td>${f[2]}</td></tr>`))}
+<p class="note">ตามหมายเหตุของต้นฉบับ: จะโดดเด่นมากน้อยต้องดูความสัมพันธ์กับดาวและภพอื่นประกอบ คะแนนนี้รวมมาตรฐาน ภพ ดาวร่วม และการอัสดงคตแบบคร่าวๆ</p></div>`; }
 function zsCard(k,host){ try{ const X=ctx(); const N=X.N; if(!N||N[k]==null||!ZS[k]) return ''; css(host);
  const s=sg(N[k]), h=cnt(X.L,s), mates=[...KW8,'KE','UR'].filter(x=>x!==k&&N[x]!=null&&sg(N[x])===s), c=PCX[k];
  let extra='';
  if(k==='UR'&&h===1&&!mates.length) extra=`<p class="ap8pb" style="border-left:3px solid ${B};padding:6px 10px;border-radius:0 8px 8px 0;background:color-mix(in srgb,${B} 8%,transparent)"><b>มฤตยูเดี่ยวในลัคนา</b> นิ่ง ขรึม ดุ ตอนเด็กหน้าตาน่ารัก โตแล้วดูน่าเกรงขาม พูดน้อย จริงจัง สันโดษ จริงใจแต่มักถูกหักหลัง ตำราว่ามักไม่ได้อยู่กับบิดามารดา หรือบิดามารดาแยกทางกัน</p>`;
  else if(k==='UR'&&h===1) extra=`<p><b>มฤตยูในลัคนามีดาวร่วม</b> (${mates.map(x=>TNX[x]).join(' ')}) ความหมายเปลี่ยนไปตามดาวที่ร่วม</p>`;
+ if(k==='ME') extra+=meThink(N,X,s,h,mates);
  if(k==='SA'){ const fr=mates.filter(x=>['RA','ME'].includes(x)); if(fr.length) extra+=`<p class="ap8pg" style="border-left:3px solid ${G};padding:6px 10px;border-radius:0 8px 8px 0;background:color-mix(in srgb,${G} 8%,transparent)"><b>เสาร์ได้คู่</b> กุม${fr.map(x=>TNX[x]).join(' ')} เสาร์จึงอดทน แข็งแกร่ง และใจกล้า มากกว่าทุกข์โทษ</p>`; }
  if(k==='KE'){ const D=keTransit(X), hNow=cnt(X.L,D.s0), cat=x=>GOODH.includes(x)?[G,'ภพดี กระตุ้นผลดีเต็มที่']:BADH.includes(x)?[B,'ภพไม่ดี กระตุ้นผลร้ายเต็มที่']:[Y,'ภพกลาง'];
   const rc=x=>{ const sgn=(X.L+x-1)%12, ps=[...KW8,'UR'].filter(q=>N[q]!=null&&sg(N[q])===sgn); return ps.length?ps.map(q=>`${pl(q)}${BEN.includes(q)?'':''}`).join('')+' '+(ps.some(q=>BEN.includes(q))?tag('ดาวตั้งรับดี',G):tag('ดาวตั้งรับเป็นบาป',B)):'<small>ไม่มีดาวตั้งรับ</small>'; };
   const cN=cat(hNow);
   extra+=`<p style="margin-top:10px"><b>${ic('orbit',GD,16)} เกตุจรตอนนี้</b> ราศี${SN[D.s0]} ภพ${HN[hNow-1]} ${tag(cN[1],cN[0])} ${rc(hNow)}</p><p class="note">ภพดีและดาวตั้งรับดียิ่งดีมาก ภพไม่ดีและดาวตั้งรับไม่ดียิ่งหนัก ดาวตั้งรับคือดาวเดิมในภพที่เกตุจรเข้า</p>${D.E.length?tbl(['เกตุจรเข้า','วันเวลา','ภพ','ผล','ดาวตั้งรับ','นับถอยหลัง','อายุ'],D.E.map(e=>{ const hh=cnt(X.L,e.s), cc=cat(hh); return `<tr class="ap8r" style="--c:${cc[0]}"><td>${SN[e.s]}</td><td>${fdtm(e.a)}</td><td>${HN[hh-1]}</td><td>${tag(cc[1],cc[0])}</td><td>${rc(hh)}</td><td>${left(e.a)}</td><td>${ageAt(e.a)}</td></tr>`; })):''}`; }
- const rows=SN.map((n,i)=>`<tr${i===s?' style="background:color-mix(in srgb,'+c+' 14%,transparent)"':''}><td>${n}${i===s?' '+tag('ดวงนี้',c):''}</td><td>${ZS[k][i]}</td></tr>`);
+ const rows=SN.map((n,i)=>`<tr${i===s?' style="background:color-mix(in srgb,'+c+' 14%,transparent)"':''}><td>${n}${i===s?' '+tag('ดวงนี้',c):''}</td><td>${ZS[k][i]}</td>${k==='ME'?`<td>${ZME2[i]}</td>`:''}</tr>`);
  return `<div class="ap8c" style="--c:${c};margin-top:16px"><h4><b class="ap8p" style="--c:${c}">${PNX[k]}</b> ${TNX[k]}ในราศี${SN[s]}</h4>
 <p class="note">${ZG[k]}</p>
 <div class="ap8hero" style="--c:${c}">${ic('sun',c,36)}<div><small>${TNX[k]}เดิมอยู่ราศี${SN[s]} · ภพ${HN[h-1]} (${td(h)})${mates.length?' · กุม'+mates.map(x=>TNX[x]).join(' '):''}</small><h3 style="font-size:16px;line-height:1.5;color:var(--ink,inherit)">${ZS[k][s]}</h3><p style="display:block">รวมกับภพ: นิสัยข้างต้นจะแสดงออกผ่านเรื่อง${HM[h]}</p></div></div>
 ${extra}
-<details style="margin-top:8px"><summary style="cursor:pointer">${TNX[k]}ในราศีทั้ง ๑๒</summary>${tbl(['ราศี','ความหมาย'],rows)}</details>
+<details style="margin-top:8px"><summary style="cursor:pointer">${TNX[k]}ในราศีทั้ง ๑๒</summary>${tbl(k==='ME'?['ราศี','การพูดและนิสัย','วิธีคิดและการพูด']:['ราศี','ความหมาย'],rows)}</details>
 <p class="note">นำความหมายราศีไปรวมกับภพที่ดาวสถิตแล้วจึงทำนาย · ที่มา: ชุดบทความดาวในราศีที่อาจารย์ส่งมา ระบบถอดความใหม่</p></div>`; }catch(e){ console.error(e); return ''; } }
 
 // ---------- ราหูจรเพิ่มทรัพย์หรือผลาญทรัพย์ (ราชรามัญ) ----------
