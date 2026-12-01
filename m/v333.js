@@ -9950,7 +9950,7 @@ function render(){ const out=document.getElementById('ay400Out'); if(!out||!wind
  if(!X||!X.N){ out.innerHTML=`<h3 class="kh8H">${ic('sun',GD,24)} ทีรฆายุโยค</h3><p class="note">ผูกดวงก่อน แล้วกลับมาที่หน้านี้</p>`; return; }
  let A; try{ A=an(X); }catch(e){ console.error(e); out.innerHTML='<p class="note">คำนวณไม่สำเร็จ</p>'; return; }
  const met=A.R.filter(r=>r[2]), n=met.length, pct=Math.round(n/20*100);
- let w=''; try{ w=`<div class="ap8w">${wheelF({id:'ay4w',natal:X.N,transit:X.T,retro:{},retroT:{},mark:{},lagSign:X.L,center:['ทีรฆายุ','โยค'],tanu:X.tanu,L:{}})}</div>`; }catch(e){}
+ let w=''; try{ w=`<div class="ap8w">${wheelF({id:'ay4w',natal:X.N,transit:X.TR,retro:{},retroT:{},mark:{},lagSign:X.L,center:['ทีรฆายุ','โยค'],tanu:X.tanu,L:{}})}</div>`; }catch(e){}
  const ring=`<svg viewBox="0 0 120 120" width="120" height="120" style="width:120px!important;height:120px!important;flex:none"><circle cx="60" cy="60" r="50" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width="12"/><circle cx="60" cy="60" r="50" fill="none" stroke="${n?G:GR}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${(314*n/20).toFixed(1)} 314" transform="rotate(-90 60 60)"><animate attributeName="stroke-dasharray" from="0 314" to="${(314*n/20).toFixed(1)} 314" dur="1.2s" fill="freeze"/></circle><text x="60" y="58" text-anchor="middle" font-size="30" font-weight="700" fill="currentColor">${td(n)}</text><text x="60" y="80" text-anchor="middle" font-size="12" fill="currentColor" opacity=".6">จาก ๒๐ เกณฑ์</text></svg>`;
  const grid=`<div class="ay4g">${A.R.map(r=>`<span class="ay4d${r[2]?' on':''}" title="${r[0]}. ${r[1]}">${td(r[0])}</span>`).join('')}</div>`;
  const rows=A.R.map(r=>`<tr class="ap8r" style="--c:${r[2]?G:GR}"><td style="text-align:center">${td(r[0])}</td><td><b>${r[1]}</b><br><small style="opacity:.75">${r[3]}</small></td><td style="text-align:center">${r[2]?tag('เข้าเกณฑ์',G):tag('ไม่เข้า',GR)}</td></tr>`);
@@ -9998,4 +9998,53 @@ ${dry?'<p>ตำราว่าร่างกายมีแนวโน้ม�
  out.push(`<p class="note">ที่มา: ถอดความจากบทความ "เสาร์" ของ ธีรพร เพชรกำแพง สำนักวัดบางกร่าง นนทบุรี (กลุ่มสมุดจดดวง ๒๕๕๓) · ระบบเขียนใหม่ ตัดส่วนประกาศรับบริจาคออก · การพยากรณ์เสาร์ควรดูหน้าที่จริงในฐานะผู้วางโครงสร้าง ผู้ทดสอบความอดทน และผู้รักษาสมดุล ไม่ใช่ตัดสินดีร้ายแบบผิวเผิน</p>`);
  return `<div class="sa401">${out.join('')}</div>`; }
 return {card};
+})();
+
+
+window.KN402=(()=>{
+const H=()=>window.AP389.H;
+const K8={1:'SU',2:'MO',3:'MA',4:'ME',5:'JU',6:'VE',7:'SA',8:'RA'}, NO=n=>'๐๑๒๓๔๕๖๗๘๙'.split('')[n]||n;
+const ORD=[1,2,3,4,7,5,8,6], ROLE=['บริวาร','อายุ','เดช','ศรี','มูละ','อุตสาหะ','มนตรี','กาลกิณี'], RC={'บริวาร':'#7c8ea3','อายุ':'#4aa3ff','เดช':'#e0a030','ศรี':'#2faa5a','มูละ':'#9b7ad8','อุตสาหะ':'#3fb6b0','มนตรี':'#58b368','กาลกิณี':'#d9483f'};
+const roles=p=>{ const st=ORD.indexOf(p), m={}; for(let i=0;i<8;i++) m[ORD[(st+i)%8]]=ROLE[i]; return m; };
+const LS=k=>{ try{ return localStorage.getItem(k); }catch(e){ return null; } }, SS=(k,v)=>{ try{ localStorage.setItem(k,v); }catch(e){} };
+function ring(p,kal,sri,id){ const m=roles(p), R=74, cx=100, cy=100; const pts=ORD.map((q,i)=>{ const st=ORD.indexOf(p), j=(i-st+8)%8, a=(-90+j*45)*Math.PI/180; return {q,role:m[q],x:cx+R*Math.cos(a),y:cy+R*Math.sin(a)}; });
+ return `<svg viewBox="-12 -14 224 232" class="kn4r" aria-hidden="true"><circle cx="100" cy="100" r="${R}" fill="none" stroke="currentColor" stroke-opacity=".15" stroke-width="2"/><text x="100" y="96" text-anchor="middle" font-size="11" fill="currentColor" opacity=".6">ภูมิ</text><text x="100" y="114" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">${H().TN[K8[p]]}</text>
+${pts.map(o=>{ const c=RC[o.role], hot=o.q===kal||o.q===sri; return `<g><circle cx="${o.x.toFixed(1)}" cy="${o.y.toFixed(1)}" r="${hot?17:14}" fill="${c}" fill-opacity="${hot?.95:.22}" stroke="${c}" stroke-width="${hot?2.5:1}">${o.q===kal?'<animate attributeName="r" values="16;19;16" dur="1.6s" repeatCount="indefinite"/>':''}</circle><text x="${o.x.toFixed(1)}" y="${(o.y+4).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="700" fill="${hot?'#fff':'currentColor'}">${NO(o.q)}</text><text x="${o.x.toFixed(1)}" y="${(o.y+(o.y>100?30:-21)).toFixed(1)}" text-anchor="middle" font-size="9.5" fill="${c}">${o.role}</text></g>`; }).join('')}</svg>`; }
+function afflict(K,X){ const {sg,cnt}=H(); const k=K8[K]; if(!X.N||X.N[k]==null) return []; const s=sg(X.N[k]), L=X.L, out=[]; const d=cnt(L,s);
+ if(d===1) out.push(['กุมลัคนา','หนักสุด']); if(d===7) out.push(['เล็งลัคนา','ปานกลาง']);
+ try{ const lo=LORD[L]; if(lo===K) out.push(['เป็นเจ้าเรือนลัคนา (ตนุลัคน์)','ปานกลาง']); }catch(e){}
+ if(X.N.MO!=null&&sg(X.N.MO)===s) out.push(['กุมจันทร์','ปานกลาง']);
+ return out; }
+function render(){ const out=document.getElementById('kn402Out'); if(!out||!window.AP389) return; H().css('kn402Out'); let X=null; try{ X=H().ctx(); }catch(e){}
+ const {ic,card,tbl,tag,pl,G,B,Y,GD,GR,TN,SN}=H();
+ if(!X||!X.N||!X.bt){ out.innerHTML=`<h3 class="kh8H">${ic('book',GD,24)} แก้กาลกิณีด้วยการตั้งชื่อ</h3><p class="note">ผูกดวงก่อน แล้วกลับมาที่หน้านี้</p>`; return; }
+ const ordN=Math.max(1,Math.min(12,parseInt(LS('kn402.ord')||'1',10)||1)); let nm=LS('kn402.nm'); if(nm==null){ try{ nm=(typeof NAME41!=='undefined'&&NAME41.n)||''; }catch(e){ nm=''; } }
+ let tn=null; try{ tn=taksaNatal(new Date(X.bt)); }catch(e){}
+ const pDay=tn?tn.m['บริวาร']:null, pOrd=((ordN-1)%8)+1;
+ const B2=[['ภูมิวันเกิด',pDay,tn?'เกิดวัน'+['เสาร์','อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์'][tn.wd]+(pDay===8?' (กลางคืน = ราหู)':''):''],['ภูมินามกำเนิด (ลำดับบุตร)',pOrd,'บุตรคนที่ '+NO(ordN)]].filter(b=>b[1]);
+ const rows=B2.map(([t,p,why])=>{ const m=roles(p), K=ORD[(ORD.indexOf(p)+7)%8], af=afflict(K,X);
+  const fix=[1,2,3,4,5,6,7,8].find(q=>roles(q)[K]==='ศรี'); const lets=(typeof LET41!=='undefined'?LET41[K8[fix]]:'')||'';
+  const dayKal=pDay?ORD[(ORD.indexOf(pDay)+7)%8]:null, clash=fix===dayKal;
+  return {t,p,why,K,af,fix,lets,clash,ring:ring(p,K,null)}; });
+ const n0=(nm||'').trim(), c0=[...n0].find(ch=>typeof letK41==='function'&&letK41(ch)), k0=c0?letK41(c0):null, p0=k0?+Object.keys(K8).find(q=>K8[q]===k0):null;
+ const nameChk=rows.map(r=>{ if(!p0) return null; const role=roles(p0)[r.K]; return [r,role]; }).filter(Boolean);
+ const anyAf=rows.some(r=>r.af.length);
+ let w=''; try{ w=`<div class="ap8w">${wheelF({id:'kn4w',natal:X.N,transit:X.TR,retro:{},retroT:{},mark:{},lagSign:X.L,center:['กาลกิณี','แก้ด้วยชื่อ'],tanu:X.tanu,L:{}})}</div>`; }catch(e){}
+ const bhumiCards=rows.map(r=>card(r.af.length?B:GD,'grid',`${r.t}: ภูมิ${TN[K8[r.p]]}`,`<div class="kn4b">${r.ring}<div><p>${r.why} · ตกภูมิ${TN[K8[r.p]]} (${NO(r.p)})</p><p>ดาวกาลกิณีของภูมินี้คือ ${pl(K8[r.K])} <b>${TN[K8[r.K]]}</b> ${tag('กาลกิณี',B)}</p>
+<p>ในดวงชาตา: ${r.af.length?r.af.map(a=>tag(a[0],a[1]==='หนักสุด'?B:Y)).join(' ')+' <b style="color:'+B+'">เข้าย่ำยีดวง</b>':tag('ไม่ได้กุมหรือเล็งลัคนา',G)}</p>
+<p>ทางแก้: ใช้อักษรวรรค${TN[K8[r.fix]]} (${NO(r.fix)}) เพราะในภูมิ${TN[K8[r.fix]]} ดาว${TN[K8[r.K]]}กลับเป็น${tag('ศรี',G)}</p>
+<p class="kn4l">${[...r.lets].filter(ch=>/[ก-ฮ]/.test(ch)).map(ch=>`<span>${ch}</span>`).join('')||'<span>สระ อ</span>'}</p>${r.clash?`<p class="note" style="color:${Y}">ระวัง: วรรคนี้เป็นวรรคกาลกิณีของวันเกิดพอดี ควรเลือกอักษรนำวรรคอื่นที่ดีตามวันเกิด แล้วใช้หลักนี้ประกอบ</p>`:''}</div></div>`)).join('');
+ const nmBox=card(GD,'book','ตรวจชื่อที่ใช้อยู่',`<div class="kn4f"><label>ชื่อ <input id="kn4nm" value="${(n0||'').replace(/"/g,'&quot;')}" placeholder="พิมพ์ชื่อ" maxlength="40"></label><label>เป็นบุตรคนที่ <input id="kn4ord" type="number" min="1" max="12" value="${ordN}"></label></div>
+${p0?`<p>อักษรนำ “${c0}” อยู่วรรค${TN[k0]} (${NO(p0)})</p>`+tbl(['ภูมิ','ดาวกาลกิณี','ในวรรคชื่อนี้กลายเป็น'],nameChk.map(([r,role])=>`<tr class="ap8r" style="--c:${role==='ศรี'?G:role==='กาลกิณี'?B:GR}"><td>${r.t}</td><td>${TN[K8[r.K]]}</td><td>${tag(role,role==='ศรี'?G:role==='กาลกิณี'?B:GR)}${role==='ศรี'?' แก้กาลกิณีได้ตามหลักนี้':''}</td></tr>`)):'<p class="note">พิมพ์ชื่อเพื่อตรวจว่าอักษรนำช่วยแก้กาลกิณีได้หรือไม่</p>'}`);
+ const ex=card(GD,'book','ตัวอย่างจากตำรา: ดวงชูชก',tbl(['ขั้น','รายละเอียด'],[['ดวงเดิม','ลัคนาตุลย์ เสาร์ (๗) กับราหู (๘) กุมลัคนา ตำแหน่งที่ส่งเสริมทางรุ่งโรจน์ เพราะเสาร์อุจในตุลย์'],['ภูมินามกำเนิด','เป็นบุตรคนที่ ๕ ตกภูมิพฤหัสบดี (๕)'],['ปัญหา','ในภูมิพฤหัสบดี เสาร์เป็นกาลกิณี จึงกลายเป็นกาลกิณีกุมลัคนา โหรทายว่าอายุสั้น'],['ทางแก้','ตั้งชื่อ “ชูชโก” ซึ่งตามธรรมเนียมเดิมนับอักษรท้าย คือ ก อยู่วรรคจันทร์ (๒) และในภูมิจันทร์ เสาร์เป็นศรี'],['ผล','กาลกิณีกลายเป็นศรี มีชีวิตยืนยาว บั้นปลายได้ทรัพย์มหาศาลจากพระเจ้ากรุงสญชัย']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`)));
+ out.innerHTML=`<h3 class="kh8H">${ic('book',GD,24)} แก้กาลกิณีด้วยการตั้งชื่อ (หลักดวงชูชก)</h3>
+<p class="note">ดูภูมิพยากรณ์จากวันเกิดและจากลำดับการเกิด (นามกำเนิด) แล้วตรวจว่าดาวกาลกิณีของแต่ละภูมิเข้ากุมหรือเล็งลัคนาหรือไม่ ถ้าใช่ ให้ตั้งชื่อด้วยอักษรวรรคที่ทำให้ดาวนั้นกลายเป็นศรี</p>
+${card(anyAf?B:G,'ok','สรุป',`<p>${anyAf?`ดาวกาลกิณี ${rows.filter(r=>r.af.length).map(r=>TN[K8[r.K]]).join(' และ ')} เข้าย่ำยีดวง ควรใช้อักษรนำวรรค${[...new Set(rows.filter(r=>r.af.length).map(r=>TN[K8[r.fix]]))].join(' หรือ ')} ในการตั้งชื่อ`:'ดาวกาลกิณีของทั้งสองภูมิไม่ได้เข้าย่ำยีลัคนา ไม่จำเป็นต้องแก้ด้วยชื่อตามหลักนี้'}</p>`)}
+${nmBox}${bhumiCards}${w}${ex}
+<p class="note">ข้อสันนิษฐานของระบบ: ลำดับบุตรนับเป็นเลขดาว ๑–๘ ตรงตัว (คนที่ ๙ วนกลับเป็น ๑) ตามตัวอย่างบุตรคนที่ ๕ ตกภูมิพฤหัสบดี · ใช้เจ้าเรือนแบบไทย · ถ้าเกิดกลางคืนวันพุธ ภูมิวันเกิดเป็นราหู</p>
+<p class="note">ที่มา: หนังสือมหาทักษาพยากรณ์ โดย อ.เทพย์ สาริกบุตร หน้า ๒๐๖–๒๐๗ เผยแพร่โดยโหรชัยวัฒน์ สดชื่น · ระบบเรียบเรียงใหม่</p>`;
+ if(!document.getElementById('kn402css')){ const st=document.createElement('style'); st.id='kn402css'; st.textContent=`#kn402Out .kn4b{display:flex;gap:14px;align-items:center;flex-wrap:wrap}#kn402Out .kn4r{width:190px!important;height:190px!important;flex:none}#kn402Out .kn4b>div{flex:1;min-width:220px}#kn402Out .kn4l{display:flex;gap:6px;flex-wrap:wrap}#kn402Out .kn4l span{width:34px;height:34px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;background:rgba(47,170,90,.16);color:#2faa5a;border:1px solid rgba(47,170,90,.45)}#kn402Out .kn4f{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px}#kn402Out .kn4f label{display:flex;align-items:center;gap:6px;font-size:13px}#kn402Out .kn4f input{width:auto;min-width:70px;padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit}#kn402Out #kn4nm{min-width:160px}#kn402Out .ap8w{max-width:520px;margin:0 auto}#kn402Out .ap8w svg{width:100%;height:auto}`; document.head.appendChild(st); }
+}
+document.addEventListener('change',e=>{ const t=e.target; if(!t||!t.id) return; if(t.id==='kn4nm'){ SS('kn402.nm',t.value); render(); } if(t.id==='kn4ord'){ SS('kn402.ord',t.value); render(); } });
+return {render,roles};
 })();
