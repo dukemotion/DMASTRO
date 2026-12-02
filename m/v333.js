@@ -10112,3 +10112,62 @@ ${w}
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('#sx403Out [data-sx4]'); if(!b) return; const o=document.getElementById('sx403Out'); o.dataset.sx=b.dataset.sx4; render(); });
 return {render};
 })();
+
+window.RK404=(()=>{
+const H=()=>window.AP389.H;
+const MAL=['SA','RA','UR','KE'], MD={SA:'โรคเรื้อรัง ความทรุดโทรม ความทุกข์สะสม',RA:'เหตุฉับพลัน พลาดพลั้ง อุบัติเหตุ ความหลง',UR:'เปลี่ยนแปลงกะทันหัน ไฟฟ้า ยานพาหนะ แรงระเบิด',KE:'สิ่งลี้ลับ เรื่องไม่คาดคิด อุบัติเหตุประหลาด'};
+const DIR=['ตะวันออก','ใต้','ตะวันตก','เหนือ'], TLORD=[3,6,4,2,1,4,6,3,5,7,8,5], K8={1:'SU',2:'MO',3:'MA',4:'ME',5:'JU',6:'VE',7:'SA',8:'RA'};
+const YRS={1:6,2:15,3:8,4:17,7:10,5:19,8:12,6:21}, ORD=[1,2,3,4,7,5,8,6], EX={SU:0,MO:1,MA:9,ME:5,JU:3,VE:11,SA:6};
+function dasha(bt,wd){ const st=[7,1,2,3,4,5,6][wd]||1; let i=ORD.indexOf(st), t=+bt; const L=[]; for(let n=0;n<16;n++){ const p=ORD[(i+n)%8], y=YRS[p]; L.push({p,a:t,b:t+y*365.2425*864e5}); t+=y*365.2425*864e5; } return L; }
+function render(){ const out=document.getElementById('rk404Out'); if(!out||!window.AP389) return; H().css('rk404Out'); let X=null; try{ X=H().ctx(); }catch(e){}
+ const {ic,card,tbl,tag,pl,G,B,Y,GD,GR,td,fdt,left,ageAt,sg,cnt,SN,HN,posAt}=H(); const TN=Object.assign({},H().TN,{UR:'มฤตยู'});
+ const head=`<h3 class="kh8H">${ic('sun',GD,24)} จุดเสี่ยงชีวิต รู้ทันไม่หวาดกลัว</h3><p class="note">โหราศาสตร์ไม่ได้ฟันธงเรื่องความตาย แต่ชี้จุดเสี่ยงให้มีสติและดูแลตัวเองได้ดีขึ้น หน้านี้รวมเกณฑ์จากลัคนา ภพมรณะ ดาวเสวยอายุ ดาวกาลกิณี ดาวบาปเคราะห์ ดาวจร และดวงทินวรรษ</p>`;
+ if(!X||!X.N||!X.bt){ out.innerHTML=head+'<p class="note">ผูกดวงก่อน แล้วกลับมาที่หน้านี้</p>'; return; }
+ const N=X.N, L=X.L, S=k=>N[k]==null?null:sg(N[k]), s8=(L+7)%12, now=Date.now(), D=864e5;
+ let tn=null; try{ tn=taksaNatal(new Date(X.bt)); }catch(e){}
+ const kal=tn?K8[tn.m['กาลกิณี']]:null, l8=K8[TLORD[s8]], l1=K8[TLORD[L]];
+ const deb=k=>EX[k]!=null&&(EX[k]+6)%12===S(k);
+ // ดวงเดิม
+ const F=[]; const onL=MAL.filter(k=>S(k)===L), on8=MAL.filter(k=>S(k)===s8), opL=MAL.filter(k=>S(k)===(L+6)%12);
+ F.push([onL.length?B:G,'ลัคนา (ชีวิต)',onL.length?`ถูก${onL.map(k=>TN[k]).join(' ')}กุม ต้องระวังช่วงวิกฤตของชีวิต`:opL.length?`ถูก${opL.map(k=>TN[k]).join(' ')}เล็ง ระวังเรื่องที่มาจากคนอื่นหรือการเดินทาง`:'ไม่มีบาปเคราะห์กุมหรือเล็ง ลัคนาโปร่ง']);
+ if(opL.length&&onL.length) F[0][0]=B; else if(opL.length) F[0][0]=Y;
+ F.push([deb(l1)?B:[6,8,12].includes(cnt(L,S(l1)))?Y:G,'ตนุลัคน์',`${TN[l1]} อยู่ภพ${HN[cnt(L,S(l1))-1]}${deb(l1)?' เป็นนิจ':''} ${[6,8,12].includes(cnt(L,S(l1)))?'ตกภพเสีย ร่างกายต้องดูแลมากกว่าปกติ':'ตำแหน่งไม่เสีย'}`]);
+ F.push([on8.length?Y:G,'ภพมรณะ (จุดเปลี่ยน)',on8.length?`มี${on8.map(k=>TN[k]).join(' ')}อยู่ ตำราว่าเป็นจุดเสี่ยง อาจเป็นการผ่าตัด การตัดสินใจใหญ่ หรือการเริ่มชีวิตใหม่`:'ไม่มีบาปเคราะห์']);
+ const l8L=S(l8)===L||S(l8)===(L+6)%12; F.push([l8L?Y:G,'เจ้าเรือนมรณะ',`${TN[l8]} อยู่ภพ${HN[cnt(L,S(l8))-1]} ${l8L?'เชื่อมกับลัคนา ต้องมีสติในช่วงที่ดาวนี้ถูกกระตุ้น':'ไม่เชื่อมกับลัคนาโดยตรง'}`]);
+ if(kal){ const kL=S(kal)===L||S(kal)===s8; F.push([kL?B:G,'ดาวกาลกิณี (เงามืดของดวง)',`${TN[kal]} อยู่ภพ${HN[cnt(L,S(kal))-1]} ${kL?'เชื่อมกับลัคนาหรือภพมรณะ อย่าประมาทกับเรื่องเล็กที่อาจลุกลาม':'ไม่เชื่อมกับลัคนาหรือภพมรณะ'}`]); }
+ // ดาวเสวยอายุ
+ let DS=[]; try{ DS=dasha(X.bt,tn?tn.wd:0); }catch(e){}
+ const cur=DS.find(o=>o.a<=now&&o.b>now), nxt=DS.find(o=>o.a>now);
+ const dsW=p=>{ const k=K8[p]; const r=[]; if(deb(k)) r.push('เป็นนิจ'); if([6,8,12].includes(cnt(L,S(k)))) r.push('ตกภพเสีย'); if(MAL.some(m=>m!==k&&S(m)===S(k))) r.push('มีบาปเคราะห์ร่วม'); if(k===kal) r.push('เป็นดาวกาลกิณี'); return r; };
+ const dsRows=DS.filter(o=>o.b>now).slice(0,5).map(o=>{ const w=dsW(o.p), c=w.length>=2?B:w.length?Y:G; return `<tr class="ap8r" style="--c:${c}"><td>${pl(K8[o.p])} ${TN[K8[o.p]]}</td><td>${o.a<=now?tag('กำลังเสวย',c):fdt(o.a)}</td><td>${fdt(o.b)}</td><td>${ageAt(Math.max(o.a,now))}</td><td>${w.length?w.join(' '):'ไม่มีจุดอ่อน'}</td></tr>`; });
+ // ดาวจร
+ const W=[]; MAL.forEach(k=>{ [[L,'ทับลัคนา'],[s8,'ทับภพมรณะ'],[(L+3)%12,'ภพพันธุ (ยานพาหนะ)']].forEach(([t,lab])=>{ if(lab.startsWith('ภพพันธุ')&&k!=='RA') return; let on=null; for(let i=0;i<=1830;i+=3){ const tt=now+i*D; let s; try{ s=sg(posAt(tt)[k]); }catch(e){ break; } const ok=s===t; if(ok&&on==null) on=tt; if(!ok&&on!=null){ W.push({k,lab,a:on,b:tt}); on=null; break; } } if(on!=null) W.push({k,lab,a:on,b:null}); }); });
+ W.sort((a,b)=>a.a-b.a);
+ const trRows=W.map(o=>{ const c=o.lab==='ทับลัคนา'?B:Y, curr=o.a<=now; return `<tr class="ap8r" style="--c:${c}"><td>${pl(o.k)} ${TN[o.k]}จร${o.lab}</td><td>${curr?tag('กำลังเป็นอยู่',c):fdt(o.a)+'<br><small>'+left(o.a)+'</small>'}</td><td>${o.b?fdt(o.b):'-'}</td><td>${ageAt(Math.max(o.a,now))}</td><td><small>${MD[o.k]}</small></td></tr>`; });
+ // ดวงทินวรรษ (อาทิตย์กลับมาตำแหน่งเดิม)
+ const SR=[]; try{ const su0=N.SU; let t=now; for(let n=0;n<3;n++){ let a=t, lo=null; for(let i=0;i<=380;i++){ const tt=a+i*D; const d=((posAt(tt).SU-su0)%360+540)%360-180; const d2=((posAt(tt+D).SU-su0)%360+540)%360-180; if(d<=0&&d2>0){ lo=tt; break; } } if(!lo) break; let x=lo,y=lo+D; for(let j=0;j<20;j++){ const m=(x+y)/2; const dm=((posAt(m).SU-su0)%360+540)%360-180; if(dm<=0) x=m; else y=m; } const P=posAt(x); const hit=MAL.filter(k=>{ const s=sg(P[k]); return s===L||s===s8; }); SR.push({t:x,hit,P}); t=x+300*D; } }catch(e){ console.error(e); }
+ const srRows=SR.map(o=>`<tr class="ap8r" style="--c:${o.hit.length?B:G}"><td>${fdt(o.t)}</td><td>${ageAt(o.t)}</td><td>${o.hit.length?o.hit.map(k=>TN[k]+'อยู่'+(sg(o.P[k])===L?'ลัคนา':'ภพมรณะ')).join(' · '):'ไม่มีบาปเคราะห์ทับลัคนาหรือภพมรณะ'}</td><td>${o.hit.length?tag('ปีที่ต้องดูแลเป็นพิเศษ',B):tag('ปีปกติ',G)}</td></tr>`);
+ // ไทม์ไลน์ ๕ ปี
+ const T0=now, T1=now+5*365.2425*D, Wd=560, LW=150, xs=t=>LW+(Math.min(Math.max(t,T0),T1)-T0)/(T1-T0)*(Wd-LW-8);
+ const tlI=W.filter(o=>o.a<T1); const tlH=24+tlI.length*22+16;
+ const yrs=[0,1,2,3,4,5].map(i=>{ const t=T0+i*365.2425*D, x=xs(t); return `<line x1="${x}" y1="18" x2="${x}" y2="${tlH-10}" stroke="currentColor" stroke-opacity=".12"/><text x="${x+2}" y="13" font-size="10" fill="currentColor" opacity=".6">${td(new Date(t).getFullYear()+543)}</text>`; }).join('');
+ const tl=`<svg viewBox="0 0 ${Wd} ${tlH}" style="width:100%!important;height:auto!important;display:block">${yrs}${tlI.map((o,i)=>{ const y=24+i*22, c=o.lab==='ทับลัคนา'?B:Y, x1=xs(o.a), x2=xs(o.b||T1); return `<text x="0" y="${y+12}" font-size="11" fill="currentColor">${TN[o.k]} ${o.lab}</text><rect x="${LW}" y="${y+3}" width="${Wd-LW-8}" height="12" rx="6" fill="currentColor" opacity=".05"/><rect x="${x1}" y="${y+3}" width="${Math.max(3,x2-x1)}" height="12" rx="6" fill="${c}" fill-opacity=".85" style="transform-origin:${x1}px 0;animation:rk4g .9s ${i*.1}s both cubic-bezier(.2,.8,.3,1)"/>`; }).join('')}</svg>`;
+ const dirMor=DIR[s8%4];
+ let w=''; try{ w=`<div class="ap8w">${wheelF({id:'rk4w',natal:X.N,transit:X.TR,retro:{},retroT:{},mark:{},lagSign:X.L,center:['จุดเสี่ยง','รู้ทัน'],tanu:X.tanu,L:{}})}</div>`; }catch(e){}
+ const nR=F.filter(f=>f[0]===B).length, nY=F.filter(f=>f[0]===Y).length;
+ out.innerHTML=`${head}
+${card(nR?B:nY?Y:G,'ok','สรุปภาพรวม',`<p>พื้นดวงมีจุดที่ต้องระวังมาก ${tag(td(nR)+' จุด',nR?B:G)} และจุดที่ควรมีสติ ${tag(td(nY)+' จุด',nY?Y:G)}</p><p>${cur?`ตอนนี้${TN[K8[cur.p]]}เสวยอายุ ถึง ${fdt(cur.b)} ${dsW(cur.p).length?tag('ดาวเสวยมีจุดอ่อน: '+dsW(cur.p).join(' '),Y):tag('ดาวเสวยไม่มีจุดอ่อน',G)}`:''}</p><p>${W.filter(o=>o.a<=now&&(!o.b||o.b>now)).length?'ขณะนี้มีดาวบาปเคราะห์จรทับจุดสำคัญ ดูตารางดาวจรด้านล่าง':'ขณะนี้ไม่มีดาวบาปเคราะห์จรทับลัคนาหรือภพมรณะ'}</p>`)}
+${card(GD,'grid','พื้นดวงเดิม: ลัคนา ภพมรณะ ดาวกาลกิณี',tbl(['เกณฑ์','ในดวงนี้'],F.map(f=>`<tr class="ap8r" style="--c:${f[0]}"><td>${f[1]}</td><td>${f[2]}</td></tr>`)))}
+${card(GD,'cal','ไทม์ไลน์ ๕ ปี ดาวบาปเคราะห์จรเข้าจุดสำคัญ',tlI.length?tl:'<p class="note">ไม่พบใน ๕ ปีข้างหน้า</p>')}
+${card(Y,'cal','ดาวจรเข้าจุดสำคัญ',W.length?tbl(['ช่วง','เริ่ม','สิ้นสุด','อายุ','ลักษณะ'],trRows):'<p class="note">ไม่พบ</p>')}
+${card(GD,'book','ดาวเสวยอายุ (มหาทักษา)',tbl(['ดาวเสวย','เริ่ม','สิ้นสุด','อายุ','จุดอ่อน'],dsRows))}
+${card(GD,'sun','ดวงทินวรรษ (วันที่อาทิตย์กลับมาตำแหน่งเดิม)',tbl(['วันทินวรรษ','อายุ','ดาวบาปเคราะห์ในวันนั้น','ผล'],srRows)+'<p class="note">ดูว่าในวันที่อาทิตย์กลับมาตำแหน่งเดิมแต่ละปี มีเสาร์ ราหู มฤตยู หรือเกตุอยู่ราศีลัคนาหรือภพมรณะของดวงเดิมหรือไม่ ปีนั้นถือเป็นจุดเปลี่ยนที่ต้องดูแลตัวเองเป็นพิเศษ</p>')}
+${card(GD,'grid','ทิศและการเดินทาง',`<p>ภพมรณะอยู่ราศี${SN[s8]} ตรงกับ${tag('ทิศ'+dirMor,Y)} ช่วงที่ดาวจรทับภพมรณะ ควรระวังการเดินทางไกลไปทางทิศนี้ ส่วนช่วงราหูจรภพพันธุ ให้ระวังเรื่องรถและยานพาหนะ</p><p class="note">ทิศของราศีตามธาตุ: ไฟ (เมษ สิงห์ ธนู) ตะวันออก · ดิน (พฤษภ กันย์ มังกร) ใต้ · ลม (เมถุน ตุลย์ กุมภ์) ตะวันตก · น้ำ (กรกฎ พิจิก มีน) เหนือ</p>`)}
+${card(G,'ok','ตายจริง หรือตายทางจิตวิญญาณ',`<p>สัญญาณแรงในดวงไม่ได้แปลว่าต้องตายทางกาย อาจหมายถึงการสูญเสียคนรัก การเปลี่ยนงาน การล้มละลาย หรือการตัดขาดจากอดีตเพื่อเริ่มต้นใหม่ คือการตายเพื่อเกิดใหม่ในชีวิต</p><ul class="ap8yl"><li style="--c:${G}">ดูแลสุขภาพและตรวจร่างกายตามรอบ</li><li style="--c:${G}">มีสติในการเดินทาง ลดความประมาทในเรื่องเล็กๆ</li><li style="--c:${G}">พัฒนาจิตใจ มีเมตตา ทำทาน และปล่อยสัตว์ให้มีชีวิตต่อ ตามคติว่าช่วยผ่อนหนักเป็นเบา</li><li style="--c:${G}">เมื่อรู้สัญญาณแล้วปรับตัวทัน คือการใช้โหราศาสตร์ให้เกิดประโยชน์สูงสุด</li></ul>`)}
+${w}
+<p class="note">ข้อสันนิษฐานของระบบ: ดาวเสวยอายุนับแบบมหาทักษาจากวันเกิด · เจ้าเรือนแบบไทย (กุมภ์เป็นของราหู) · ดวงทินวรรษใช้ตำแหน่งดาวจรในวันนั้นเทียบกับลัคนาเดิม ไม่ได้ผูกลัคนาใหม่ของปี · ส่วนกฎดาวเกษตรจรและอายุจรแบบพาราณาสียังไม่ได้คำนวณ</p>
+<p class="note">ที่มา: ถอดความจากบทความ “ความตาย มองอย่างเข้าใจ ไม่ใช่หวาดกลัว” และบทความ “โหราศาสตร์วิชาป้องกันการตายโหง” ของ ทพ.ธีระพันธ์ แสงไพบูลย์ (นิตยสารโหราเวสม์) · ระบบเรียบเรียงใหม่ ตัดข้อมูลติดต่อ โฆษณา และตัวอย่างดวงบุคคลจริงออก</p>`;
+ if(!document.getElementById('rk404css')){ const st=document.createElement('style'); st.id='rk404css'; st.textContent=`@keyframes rk4g{from{transform:scaleX(0)}}#rk404Out .ap8w{max-width:520px;margin:0 auto}#rk404Out .ap8w svg{width:100%;height:auto}`; document.head.appendChild(st); }
+}
+return {render};
+})();
