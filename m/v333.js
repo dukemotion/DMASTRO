@@ -10063,3 +10063,52 @@ ${nmBox}${bhumiCards}${w}${ex}
 document.addEventListener('change',e=>{ const t=e.target; if(!t||!t.id) return; if(t.id==='kn4nm'){ SS('kn402.nm',t.value); render(); } if(t.id==='kn4ord'){ SS('kn402.ord',t.value); render(); } });
 return {render,roles};
 })();
+
+window.SX403=(()=>{
+const H=()=>window.AP389.H;
+const LORD=['MA','VE','ME','MO','SU','ME','VE','MA','JU','SA','SA','JU'], EX={SU:0,MO:1,MA:9,ME:5,JU:3,VE:11,SA:6};
+const EL=['ไฟ','ดิน','ลม','น้ำ'], ELC={'ไฟ':'#e8743b','ดิน':'#b08a3e','ลม':'#4aa3ff','น้ำ':'#3fb6b0'};
+const ELD={'ไฟ':'แรงปรารถนาสูง เร่าร้อน เริ่มต้นเร็ว ชอบความตื่นเต้นและเป็นฝ่ายรุก','ดิน':'มั่นคง ค่อยเป็นค่อยไปแต่ยืนยาว ให้ความสำคัญกับสัมผัสและความสบายกาย','ลม':'ใช้ความคิด คำพูด และจินตนาการนำ ชอบความแปลกใหม่และการสื่อสารกับคู่','น้ำ':'อารมณ์ลึก ผูกพัน อ่อนโยน ต้องการความรู้สึกปลอดภัยและความใส่ใจ'};
+const MATE={'ไฟ':['ไฟ','ลม'],'ลม':['ลม','ไฟ'],'ดิน':['ดิน','น้ำ'],'น้ำ':['น้ำ','ดิน']};
+const OCC={VE:[1,'เสน่ห์ทางกายสูง รักความสุขสบาย ความสัมพันธ์ราบรื่น'],JU:[1,'อบอุ่น มีศีลธรรม ให้เกียรติคู่ ตำราว่าการเจริญพันธุ์ดี'],MO:[1,'อ่อนไหว ต้องการความใส่ใจทางใจมากกว่าทางกาย อารมณ์ขึ้นลงตามจังหวะชีวิต'],ME:[0,'ขี้เล่น ช่างพูด อยากรู้อยากลอง สนใจด้านความคิดมากกว่าความร้อนแรง'],MA:[-1,'แรงขับสูง ใจร้อน ระวังความรีบร้อนและการบาดเจ็บ'],SU:[-1,'ต้องการการยอมรับ มีศักดิ์ศรีสูง ร้อนภายใน'],SA:[-1,'ช้า เก็บงำ ความต้องการถูกกดไว้ ระวังความอ่อนล้าและปัญหาเรื้อรัง'],RA:[-1,'ความต้องการผิดแผกหรือไม่แน่นอน ระวังการติดเชื้อและความลุ่มหลง'],KE:[-1,'ห่างเหินทางกาย สนใจทางจิตวิญญาณมากกว่า หรือมีเรื่องเฉพาะที่ต้องดูแล']};
+function an(X,sex){ const {sg,cnt}=H(), N=X.N, L=X.L, S=k=>N[k]==null?null:sg(N[k]); const hn=sex==='F'?7:8, kar=sex==='F'?'VE':'MA', sH=(L+hn-1)%12, el=EL[sH%4], lord=LORD[sH];
+ const st=k=>{ const s=S(k); if(s==null) return ['',0]; if(EX[k]===s) return ['อุจ',2]; if(LORD[s]===k) return ['เกษตร',2]; if(EX[k]!=null&&(EX[k]+6)%12===s) return ['นิจ',-2]; return ['ปกติ',0]; };
+ const aspS=(k,t)=>{ const d=cnt(S(k),t); return d===7||(k==='MA'&&(d===4||d===8))||(k==='JU'&&(d===5||d===9))||(k==='SA'&&(d===3||d===10)); };
+ const occ=Object.keys(OCC).filter(k=>S(k)===sH), asp=['SU','MO','MA','ME','JU','VE','SA'].filter(k=>S(k)!=null&&S(k)!==sH&&aspS(k,sH));
+ const lh=cnt(L,S(lord)), [lst,lsc]=st(lord), [kst,ksc]=st(kar), kh=cnt(L,S(kar));
+ const ben=[...occ,...asp].filter(k=>['VE','JU','MO','ME'].includes(k)).length, mal=[...occ,...asp].filter(k=>['MA','SA','SU','RA','KE'].includes(k)).length;
+ const cl=v=>Math.max(5,Math.min(95,Math.round(v)));
+ const desire=cl(45+(el==='ไฟ'?20:el==='น้ำ'?8:el==='ดิน'?0:5)+(occ.includes('MA')||asp.includes('MA')?15:0)+(occ.includes('VE')?8:0)-(occ.includes('SA')?12:0)+(kar==='MA'?ksc*5:0));
+ const joy=cl(50+ben*10-mal*6+lsc*6+(kar==='VE'?ksc*6:0));
+ const health=cl(60+lsc*8-mal*9+ben*5-([6,8,12].includes(lh)?8:0)+(ksc<0?-8:0));
+ return {hn,kar,sH,el,lord,lh,lst,lsc,kst,ksc,kh,occ,asp,ben,mal,desire,joy,health}; }
+function tr(X,A){ const {sg,posAt}=H(), now=Date.now(), D=864e5, W=[]; [['JU','ช่วงพฤหัสบดีจรเข้าภพนี้','ความรักและความสัมพันธ์อบอุ่นขึ้น เหมาะวางแผนครอบครัวหรือมีบุตร','#2f9e5f'],['SA','ช่วงเสาร์จรเข้าภพนี้','ความสัมพันธ์ถูกทดสอบ ร่างกายอ่อนล้า ควรตรวจสุขภาพตามรอบ','#d9483f'],['RA','ช่วงราหูจรเข้าภพนี้','ระวังความลุ่มหลงและเรื่องลับ ดูแลสุขอนามัยเป็นพิเศษ','#c9a24a']].forEach(([k,t,d,c])=>{ let on=null,n=0; for(let i=0;i<=3650;i+=3){ const tt=now+i*D; let s; try{ s=sg(posAt(tt)[k]); }catch(e){ break; } const ok=s===A.sH; if(ok&&on==null) on=tt; if(!ok&&on!=null){ W.push({k,t,d,c,a:on,b:tt}); on=null; if(++n>=1) break; } } if(on!=null) W.push({k,t,d,c,a:on,b:null}); }); return W.sort((a,b)=>a.a-b.a); }
+function render(){ const out=document.getElementById('sx403Out'); if(!out||!window.AP389) return; H().css('sx403Out'); let X=null; try{ X=H().ctx(); }catch(e){}
+ const {ic,card,tbl,tag,pl,G,B,Y,GD,GR,td,fdt,left,ageAt,SN,HN,TN}=H();
+ const head=`<h3 class="kh8H">${ic('book',GD,24)} ภพแห่งเพศและความสัมพันธ์ (กาลปุรุษ)</h3>`;
+ if(!X||!X.N){ out.innerHTML=head+'<p class="note">ผูกดวงก่อน แล้วกลับมาที่หน้านี้</p>'; return; }
+ if(X.bt&&(Date.now()-X.bt)/(365.2425*864e5)<18){ out.innerHTML=head+'<p class="note">หัวข้อนี้สำหรับดวงของผู้ที่อายุ ๑๘ ปีขึ้นไป</p>'; return; }
+ let sex='M'; try{ const f=document.getElementById('sexF'); sex=(out.dataset.sx)||(f&&f.checked?'F':'M'); }catch(e){}
+ const A=an(X,sex), oth=sex==='F'?'M':'F';
+ let w=''; try{ w=`<div class="ap8w">${wheelF({id:'sx4w',natal:X.N,transit:X.TR,retro:{},retroT:{},mark:{},lagSign:X.L,center:['ภพ'+HN[A.hn-1],sex==='F'?'ดวงสตรี':'ดวงบุรุษ'],tanu:X.tanu,L:{}})}</div>`; }catch(e){}
+ const bar=(t,v,c)=>`<div class="sx4b"><span>${t}</span><div><i style="width:${v}%;background:${c}"></i></div><b style="color:${c}">${td(v)}</b></div>`, col=v=>v>=60?G:v<40?B:Y;
+ const occR=[...A.occ.map(k=>[k,'สถิต']),...A.asp.map(k=>[k,'ส่องถึง'])].map(([k,how])=>{ const o=OCC[k]||[0,'']; const c=o[0]>0?G:o[0]<0?B:GR; return `<tr class="ap8r" style="--c:${c}"><td>${pl(k)} ${TN[k]}</td><td>${how}</td><td>${o[1]}</td></tr>`; });
+ const W=tr(X,A), now=Date.now();
+ const trR=W.map(o=>{ const cur=o.a<=now&&(!o.b||o.b>now); return `<tr class="ap8r" style="--c:${o.c}"><td><b>${o.t}</b><br><small style="opacity:.75">${o.d}</small></td><td>${cur?tag('กำลังเป็นอยู่',o.c):fdt(o.a)+'<br><small>'+left(o.a)+'</small>'}</td><td>${o.b?fdt(o.b):'-'}</td><td>${ageAt(o.a)}</td></tr>`; });
+ const summ=[A.el?ELD[A.el]:'', A.lsc>0?`เจ้าเรือน (${TN[A.lord]}) ${A.lst} ภพนี้มีกำลัง ความสุขและสมรรถภาพมั่นคง`:A.lsc<0?`เจ้าเรือน (${TN[A.lord]}) เป็นนิจ ภพนี้อ่อนกำลัง ควรดูแลสุขภาพส่วนนี้ให้ดี`:'', A.ben>A.mal?'ศุภเคราะห์เข้าเกี่ยวข้องมากกว่า ความสัมพันธ์อ่อนโยนและราบรื่น':A.mal>A.ben?'บาปเคราะห์เข้าเกี่ยวข้องมากกว่า มีแรงขับหรือความตึงเครียด ควรใส่ใจสุขภาพและการสื่อสารกับคู่':''].filter(Boolean);
+ out.innerHTML=`${head}<p class="note">หลักกาลปุรุษถือจักรราศีเป็นร่างกาย ตั้งแต่เมษคือศีรษะจนถึงมีนคือเท้า ตำราภารตะใช้ภพที่ ๗ (ปัตนิ) ในดวงสตรี และภพที่ ๘ (มรณะ) ในดวงบุรุษ เป็นหลักพยากรณ์เรื่องกามารมณ์ สมรรถภาพ และสุขภาพระบบสืบพันธุ์ โดยดูธาตุ เจ้าเรือน ดาวที่สถิตหรือส่องถึง และดาวการกะ (ศุกร์สำหรับสตรี อังคารสำหรับบุรุษ)</p>
+<div class="sx4t"><button type="button" data-sx4="M" class="${sex==='M'?'on':''}">ดวงบุรุษ · ภพมรณะ</button><button type="button" data-sx4="F" class="${sex==='F'?'on':''}">ดวงสตรี · ภพปัตนิ</button></div>
+${card(col(A.joy),'ok','คำพยากรณ์โดยสรุป',`<p>ภพ${HN[A.hn-1]}อยู่ราศี${SN[A.sH]} ${tag('ธาตุ'+A.el,ELC[A.el])} เจ้าเรือนคือ ${pl(A.lord)} ${TN[A.lord]} อยู่ภพ${HN[A.lh-1]} ${A.lst?tag(A.lst,A.lsc>0?G:A.lsc<0?B:GR):''}</p><ul class="ap8yl">${summ.map(t=>`<li>${t}</li>`).join('')}</ul>
+${bar('แรงปรารถนา',A.desire,col(A.desire))}${bar('ความสุขทางใจและกาย',A.joy,col(A.joy))}${bar('ความมั่นคงทางสุขภาพ',A.health,col(A.health))}<p class="note">คะแนนประเมินคร่าวๆ จากธาตุ เจ้าเรือน ดาวที่เกี่ยวข้อง และดาวการกะ</p>`)}
+${card(GD,'grid','ดาวที่สถิตหรือส่องถึงภพนี้',occR.length?tbl(['ดาว','สัมพันธ์','ความหมาย'],occR):'<p class="note">ไม่มีดาวสถิตหรือส่องถึง ให้อ่านจากธาตุของราศีและเจ้าเรือนเป็นหลัก</p>')}
+${card(A.ksc<0?B:A.ksc>0?G:GD,'sun',`ดาวการกะ: ${TN[A.kar]}`,`<p>${pl(A.kar)} ${TN[A.kar]}อยู่ราศี${SN[H().sg(X.N[A.kar])]} ภพ${HN[A.kh-1]} ${A.kst?tag(A.kst,A.ksc>0?G:A.ksc<0?B:GR):''}</p><p>${A.kar==='VE'?'ศุกร์คือดาวเพศหญิงและการกะแห่งความรัก กามารมณ์ และการสมรส':'อังคารคือดาวเพศชาย แสดงพละกำลัง แรงขับ และพลังการสืบพันธุ์'} ${A.ksc>0?'ได้ตำแหน่งดี ส่งเสริมเรื่องนี้เต็มที่':A.ksc<0?'อยู่ตำแหน่งนิจ พลังด้านนี้อ่อน ควรเติมด้วยการออกกำลังกายและการพักผ่อน':'อยู่ตำแหน่งปกติ'}</p>`)}
+${card(GD,'grid','ธาตุที่เข้ากันกับคู่',`<p>ภพนี้เป็นธาตุ${A.el} ตำราสมพงศ์ถือว่าเข้ากันดีเมื่อภพ${HN[(sex==='F'?8:7)-1]}ของฝ่าย${oth==='F'?'หญิง':'ชาย'}เป็นธาตุ${MATE[A.el].join(' หรือ ')}</p>${tbl(['ธาตุ','ลักษณะ'],EL.map(e=>`<tr class="ap8r" style="--c:${e===A.el?ELC[e]:'transparent'}"><td>${tag(e,ELC[e])}</td><td>${ELD[e]}</td></tr>`))}`)}
+${card(Y,'cal','ดาวจรผ่านภพนี้ (๑๐ ปีข้างหน้า)',W.length?tbl(['ช่วง','เริ่ม','สิ้นสุด','อายุตอนเริ่ม'],trR):'<p class="note">ไม่พบในระยะนี้</p>')}
+${w}
+<p class="note">ตำราเดิมมีเกณฑ์ละเอียดเรื่องลักษณะและรสนิยมทางเพศ ซึ่งผู้เขียนบทความไม่เผยแพร่สาธารณะ ระบบจึงไม่นำมาแสดง ผู้สนใจศึกษาต่อได้จากบทความ “โหราศาสตร์-วิจัยเครื่องเพศ” ในหนังสือโหราสารของผู้เขียน · คำพยากรณ์นี้เป็นแนวโน้มตามตำรา ไม่ใช่การวินิจฉัยทางการแพทย์ หากมีอาการผิดปกติควรปรึกษาแพทย์</p>
+<p class="note">ที่มา: ถอดความหลักการจากบทความ “เกร็ดโหรภารตะ การพยากรณ์อวัยวะเพศ” ของ โหรชัยวัฒน์ สดชื่น (๒ ธ.ค. ๒๕๖๙) · คำพยากรณ์รายข้อระบบเรียบเรียงจากความหมายทั่วไปของธาตุและดาว</p>`;
+ if(!document.getElementById('sx403css')){ const st=document.createElement('style'); st.id='sx403css'; st.textContent=`#sx403Out .sx4t{display:flex;gap:8px;margin:8px 0}#sx403Out .sx4t button{flex:1;width:auto!important;margin:0!important;padding:9px!important;border-radius:12px!important;border:1px solid var(--line)!important;background:transparent!important;color:inherit!important;font:inherit;cursor:pointer}#sx403Out .sx4t button.on{border-color:#c9a24a!important;color:#c9a24a!important;background:rgba(201,162,74,.12)!important}#sx403Out .sx4b{display:grid;grid-template-columns:130px 1fr 34px;gap:10px;align-items:center;margin:6px 0;font-size:13px}#sx403Out .sx4b>div{height:10px;border-radius:99px;background:rgba(127,127,127,.15);overflow:hidden}#sx403Out .sx4b i{display:block;height:100%;border-radius:99px;animation:sx4g 1s ease-out both}@keyframes sx4g{from{width:0!important}}#sx403Out .ap8w{max-width:520px;margin:0 auto}#sx403Out .ap8w svg{width:100%;height:auto}`; document.head.appendChild(st); }
+}
+document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('#sx403Out [data-sx4]'); if(!b) return; const o=document.getElementById('sx403Out'); o.dataset.sx=b.dataset.sx4; render(); });
+return {render};
+})();
