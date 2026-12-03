@@ -10224,3 +10224,57 @@ function card(OUT){ let X=null; try{ X=H().ctx(); }catch(e){} if(!X||!X.N||X.N.J
  return `<div class="ju405" style="margin-top:12px">${out.join('')}</div>`; }catch(e){ console.error(e); return ''; } }
 return {card};
 })();
+
+
+window.PY406=(()=>{
+const H=()=>window.AP389.H;
+const MT=[['ทอง','สุวรรณปายะ','#e9c46a',[1,6,11],'มีทั้งคุณและโทษปนกัน ได้ประโยชน์และโอกาสสำเร็จมาก แต่ต้องเจอการแข่งขัน การชิงดีชิงเด่น และอุปสรรคให้ต่อสู้อยู่เรื่อยๆ'],
+ ['เงิน','รชตปายะ','#cfd6e0',[2,5,9],'มงคลสูงสุดใน ๔ ประเภท เพราะภพทั้งสามเกี่ยวกับทรัพย์ บุญ และโชควาสนา มักมีผู้อุปถัมภ์ ชีวิตสุขสมบูรณ์ สำเร็จได้โดยไม่ต้องดิ้นรนมาก'],
+ ['ทองแดง','ตามรปายะ','#d08a5a',[3,7,10],'ก้าวหน้าด้วยความเพียร สร้างฐานะและความมั่นคงด้วยสติปัญญา ความสามารถ และความพยายามของตัวเองเป็นหลัก'],
+ ['เหล็ก','เลาหปายะ','#8b95a5',[4,8,12],'ชีวิตมักเหน็ดเหนื่อย มีอุปสรรคและความผันแปร ต้องอาศัยความอดทนและมานะบากบั่นมาก จึงไปถึงเป้าหมาย']];
+const RANK={'เงิน':4,'ทอง':3,'ทองแดง':2,'เหล็ก':1};
+const mOf=h=>MT.find(m=>m[3].includes(h));
+const SEP=(a,b)=>{ let d=Math.abs(((a-b)%360+360)%360); return d>180?360-d:d; };
+function wheel(hM,L,SN){ const cx=160,cy=160,R1=150,R2=112,R3=58, P=(r,a)=>[cx+r*Math.cos(a),cy+r*Math.sin(a)], ar=(r1,r2,a0,a1)=>{ const [x1,y1]=P(r2,a0),[x2,y2]=P(r2,a1),[x3,y3]=P(r1,a1),[x4,y4]=P(r1,a0); return `M${x1} ${y1}A${r2} ${r2} 0 0 1 ${x2} ${y2}L${x3} ${y3}A${r1} ${r1} 0 0 0 ${x4} ${y4}Z`; };
+ let s=''; for(let h=1;h<=12;h++){ const a0=(-90-15+(h-1)*-30+360)*Math.PI/180, a1=a0+30*Math.PI/180, m=mOf(h), on=m===mOf(hM), mid=(a0+a1)/2;
+  // ทวนเข็ม: ภพ 1 บนสุด แล้วเวียนไปทางซ้าย (แบบผังไทย)
+  const b0=(-90-15-(h-1)*30)*Math.PI/180, b1=b0+30*Math.PI/180, bm=(b0+b1)/2;
+  s+=`<path d="${ar(R3,R2,b0,b1)}" fill="${m[2]}" fill-opacity="${on?.92:.22}" stroke="#0b1220" stroke-width="2" ${on?'class="py6on"':''}/>`;
+  s+=`<path d="${ar(R2,R1,b0,b1)}" fill="${on?m[2]:'#152036'}" fill-opacity="${on?.28:.9}" stroke="#0b1220" stroke-width="2"/>`;
+  const [tx,ty]=P((R1+R2)/2,bm), [nx,ny]=P(h===hM?R3+13:(R2+R3)/2,bm);
+  s+=`<text x="${tx}" y="${ty+4}" text-anchor="middle" font-size="11" fill="${on?'#fff':'#9aa6b8'}">${SN[(L+h-1)%12]}</text><text x="${nx}" y="${ny+6}" text-anchor="middle" font-size="17" font-weight="700" fill="${on?'#141a28':'#cfd6e0'}">${'๐๑๒๓๔๕๖๗๘๙'.split('').reduce((t,_,i)=>t,'')}${String(h).replace(/\d/g,d=>'๐๑๒๓๔๕๖๗๘๙'[d])}</text>`;
+  if(h===hM){ const [mx,my]=P(R2-13,bm); s+=`<circle cx="${mx}" cy="${my}" r="13" fill="#fff8e1" stroke="${m[2]}" stroke-width="3" class="py6mo"/><text x="${mx}" y="${my+5}" text-anchor="middle" font-size="14" font-weight="700" fill="#1a1d30">๒</text>`; }
+  if(h===1){ const [lx,ly]=P(R1+2,bm); s+=`<text x="${lx}" y="${ly-2}" text-anchor="middle" font-size="12" font-weight="700" fill="#e0453a">ล</text>`; } }
+ const m=mOf(hM); s+=`<circle cx="${cx}" cy="${cy}" r="${R3-4}" fill="#0f1830" stroke="${m[2]}" stroke-width="3"/><text x="${cx}" y="${cy-4}" text-anchor="middle" font-size="12" fill="#9aa6b8">ดวง</text><text x="${cx}" y="${cy+18}" text-anchor="middle" font-size="20" font-weight="800" fill="${m[2]}">${m[0]}</text>`;
+ return `<svg viewBox="-16 -16 352 352" class="py6w" role="img" aria-label="ผังราศีปายะ จันทร์อยู่ภพที่ ${hM}">${s}</svg>`; }
+function ingr(k,from,n,posAt,sg){ const D=864e5, out=[]; let t=from, s0=sg(posAt(t)[k]); for(let i=0;i<5000&&out.length<n;i++){ const t2=t+D; const s2=sg(posAt(t2)[k]); if(s2!==s0){ let a=t,b=t2; for(let j=0;j<16;j++){ const m=(a+b)/2; if(sg(posAt(m)[k])===s0) a=m; else b=m; } out.push({t:b,s:s2}); s0=s2; } t=t2; } return out; }
+function render(){ const out=document.getElementById('py406Out'); if(!out||!window.AP389) return; H().css('py406Out'); let X=null; try{ X=H().ctx(); }catch(e){}
+ const {ic,card,tbl,tag,pl,G,B,Y,GD,GR,fdt,fdtm,left,ageAt,sg,cnt,SN,HN,TN,posAt,td}=H();
+ const head=`<h3 class="kh8H">${ic('book',GD,24)} ราศีปายะ ตีค่าดวงชะตาด้วยโลหะ ๔ ชนิด</h3><p class="note">หลักโหราศาสตร์ภารตะที่ดูภพของพระจันทร์นับจากลัคนา แล้วจัดดวงเป็นทอง เงิน ทองแดง หรือเหล็ก เพื่ออ่านคุณภาพพื้นฐานของดวง</p>`;
+ if(!X||!X.N||X.N.MO==null){ out.innerHTML=head+'<p class="note">ผูกดวงก่อน แล้วกลับมาที่หน้านี้</p>'; return; }
+ const N=X.N, L=X.L, sM=sg(N.MO), hM=cnt(L,sM), M=mOf(hM), S=k=>N[k]==null?null:sg(N[k]);
+ // กำลังจันทร์
+ const el=N.SU!=null?((N.MO-N.SU)%360+360)%360:null, wax=el!=null&&el<180, bright=el!=null&&SEP(N.MO,N.SU)>=72;
+ const F=[]; let sc=0;
+ if(el!=null){ if(bright&&wax){ sc+=2; F.push([G,'จันทร์ข้างขึ้นแสงมาก',`ห่างอาทิตย์ ${Math.round(SEP(N.MO,N.SU))}° กำลังเต็ม`]); } else if(bright){ sc+=1; F.push([G,'จันทร์ข้างแรมแต่ยังสว่าง',`ห่างอาทิตย์ ${Math.round(SEP(N.MO,N.SU))}°`]); } else if(SEP(N.MO,N.SU)<12){ sc-=2; F.push([B,'จันทร์ใกล้ดับ',`ห่างอาทิตย์เพียง ${SEP(N.MO,N.SU).toFixed(1)}° แสงอ่อนมาก`]); } else { sc-=1; F.push([Y,'จันทร์แสงน้อย',`ห่างอาทิตย์ ${Math.round(SEP(N.MO,N.SU))}°`]); } }
+ if(sM===1){ sc+=2; F.push([G,'จันทร์อุจที่ราศีพฤษภ','มาตรฐานสูงสุด']); } else if(sM===3){ sc+=2; F.push([G,'จันทร์เกษตรที่ราศีกรกฎ','อยู่บ้านตัวเอง']); } else if(sM===7){ sc-=2; F.push([B,'จันทร์นิจที่ราศีพิจิก','มาตรฐานต่ำสุด']); }
+ const ben=['JU','VE','ME'].filter(k=>S(k)!=null&&(S(k)===sM||(S(k)+6)%12===sM||(k==='JU'&&[(S(k)+4)%12,(S(k)+8)%12].includes(sM))));
+ const mal=['SA','MA','RA','KE'].filter(k=>S(k)!=null&&(S(k)===sM||(S(k)+6)%12===sM));
+ if(ben.length){ sc+=ben.length; F.push([G,'ได้แสงศุภเคราะห์',ben.map(k=>TN[k]+(S(k)===sM?'กุม':(S(k)+6)%12===sM?'เล็ง':'ตรีโกณ')).join(' · ')]); }
+ if(mal.length){ sc-=mal.length; F.push([B,'ถูกบาปเคราะห์เบียน',mal.map(k=>TN[k]+(S(k)===sM?'กุม':'เล็ง')).join(' · ')]); }
+ const st=sc>=3?['จันทร์มีกำลังเข้มแข็ง',G]:sc<=-2?['จันทร์อ่อนกำลังหรือถูกเบียน',B]:['จันทร์กำลังปานกลาง',Y];
+ const r=RANK[M[0]], verdict=r<=2&&sc>=3?`แม้เป็นดวง${M[0]} แต่จันทร์มีกำลังและได้แสงศุภเคราะห์ ตำราว่าอาจมีวาสนาเหนือดวงเงินที่จันทร์อ่อน ความเหนื่อยจะกลายเป็นรากฐานที่แข็งแรง`:r>=3&&sc<=-2?`แม้เป็นดวง${M[0]} แต่จันทร์อ่อนหรือถูกบาปเคราะห์เบียน คุณภาพที่ได้จึงไม่เต็มตามชื่อ ต้องระวังความประมาทในโอกาสที่มาง่าย`:`กำลังจันทร์สอดคล้องกับประเภทดวง อ่านผลตามดวง${M[0]}ได้ตรงๆ`;
+ // ดาวจรใหญ่
+ const now=Date.now(); const rows=[];
+ [['SA',2],['JU',2],['RA',1]].forEach(([k,n])=>{ let E=[]; try{ E=ingr(k,now,n,posAt,sg); }catch(e){} E.forEach(e=>{ let sm=null; try{ sm=sg(posAt(e.t).MO); }catch(_){ } if(sm==null) return; const h=cnt(sM,sm), m=mOf(h); rows.push({k,e,h,m}); }); });
+ rows.sort((a,b)=>a.e.t-b.e.t);
+ const chips=MT.map(m=>`<div class="py6c${m===M?' on':''}" style="--c:${m[2]}"><i></i><div><b>ดวง${m[0]}</b><small>${m[1]} · ภพ ${m[3].map(h=>HN[h-1]).join(' ')}</small><p>${m[4]}</p></div></div>`).join('');
+ out.innerHTML=head+`<div class="py6top"><div>${wheel(hM,L,SN)}</div><div class="py6hero" style="--c:${M[2]}"><small>${pl('MO')} จันทร์อยู่ราศี${SN[sM]} ภพ${HN[hM-1]} (ภพที่ ${td(hM)} นับจากลัคนา${SN[L]})</small><h3>ดวง${M[0]}</h3><p class="py6sub">${M[1]}</p><p>${M[4]}</p><p>${tag(st[0],st[1])}</p></div></div>
+${card(GD,'grid','โลหะ ๔ ชนิดของราศีปายะ',`<div class="py6cs">${chips}</div><p class="note">เรียงคุณภาพตามบทความ: เงิน เป็นมงคลสูงสุด · ทอง ได้มากแต่ต้องสู้ · ทองแดง สำเร็จด้วยความเพียร · เหล็ก ต้องอดทนมาก</p>`)}
+${card(st[1],'sun','ปายะไม่ใช่ข้อยุติ: ตรวจกำลังจันทร์ประกอบ',tbl(['เกณฑ์','รายละเอียด'],F.map(f=>`<tr class="ap8r" style="--c:${f[0]}"><td>${f[1]}</td><td>${f[2]}</td></tr>`))+`<div class="py6v" style="--c:${st[1]}"><b>${st[0]}</b><p>${verdict}</p></div><p class="note">ตำราย้ำว่าต้องดูมาตรฐานดาว กำลังดาว ภพเรือน ทัศนสัมพันธ์ และโยคเกณฑ์ประกอบเสมอ ตารางนี้ตรวจเฉพาะกำลังของจันทร์ (ระยะห่างอาทิตย์ อุจ เกษตร นิจ และดาวที่กุม เล็ง หรือพฤหัสบดีตรีโกณ)</p>`)}
+${card(GD,'cal','ปายะของดาวจรใหญ่เมื่อย้ายราศี (ต่อยอด)',(rows.length?tbl(['ดาวย้ายราศี','วันเวลา','จันทร์จรนับจากจันทร์เดิม','ปายะ','นับถอยหลัง','อายุ'],rows.map(o=>`<tr class="ap8r" style="--c:${o.m[2]}"><td>${pl(o.k)} ${TN[o.k]}เข้า${SN[o.e.s]}</td><td>${fdtm(o.e.t)}</td><td>ภพที่ ${td(o.h)}</td><td><span class="py6t" style="--c:${o.m[2]}">${o.m[0]}</span></td><td>${left(o.e.t)}</td><td>${ageAt(o.e.t)}</td></tr>`)):'<p class="note">คำนวณช่วงดาวย้ายราศีไม่ได้ในขณะนี้</p>')+`<p>ในโหราภารตะมีการใช้โลหะทั้ง ๔ อ่านผลของดาวจรช่วงยาวด้วย (หลักมูรติ) โดยดูว่าขณะดาวเสาร์ พฤหัสบดี หรือราหูย้ายราศี จันทร์จรอยู่ภพใดนับจากราศีจันทร์เดิม เงินกับทองถือว่าดาวจรรอบนั้นให้คุณ ทองแดงปานกลาง เหล็กให้ระวังเป็นพิเศษ</p><p class="note">ส่วนนี้ระบบเพิ่มเองจากหลักภารตะทั่วไป ไม่ได้อยู่ในบทความต้นทาง</p>`)}
+<p class="note">ที่มา: ถอดความจากบทความ "การประเมินค่าดวงชะตา ตามหลักราศีปายะ" ของ โหรชัยวัฒน์ สดชื่น (เพจโหรช้าง) ๓ ธ.ค. ๒๕๖๙ · ระบบเรียบเรียงใหม่เพื่อใช้คำนวณกับดวง ไม่ได้คัดลอกต้นฉบับ</p>`;
+ if(!document.getElementById('py406css')){ const s=document.createElement('style'); s.id='py406css'; s.textContent=`#py406Out .py6top{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:16px;align-items:center;margin:10px 0 14px}@media(max-width:700px){#py406Out .py6top{grid-template-columns:1fr}}#py406Out .py6w{width:100%!important;max-width:340px!important;height:auto!important;display:block;margin:0 auto}#py406Out .py6on{animation:py6p 2.4s ease-in-out infinite}@keyframes py6p{50%{fill-opacity:.6}}#py406Out .py6mo{animation:py6m 2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes py6m{50%{transform:scale(1.15)}}#py406Out .py6hero{border:1px solid color-mix(in srgb,var(--c) 55%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--c) 22%,transparent),transparent 70%);border-radius:16px;padding:14px 16px}#py406Out .py6hero h3{margin:4px 0 0;font-size:30px;color:var(--c)}#py406Out .py6sub{margin:0 0 6px;opacity:.75;font-size:13px}#py406Out .py6cs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}#py406Out .py6c{display:flex;gap:10px;padding:10px;border-radius:12px;border:1px solid var(--line);opacity:.7}#py406Out .py6c.on{opacity:1;border-color:var(--c);box-shadow:0 0 0 1px var(--c) inset}#py406Out .py6c i{flex:none;width:34px;height:22px;margin-top:3px;border-radius:5px;background:linear-gradient(135deg,#fff8,var(--c) 40%,color-mix(in srgb,var(--c) 60%,#000))}#py406Out .py6c b{color:var(--c)}#py406Out .py6c small{display:block;opacity:.7;font-size:11.5px}#py406Out .py6c p{margin:4px 0 0;font-size:13px}#py406Out .py6v{margin:8px 0;padding:10px 12px;border-left:4px solid var(--c);border-radius:8px;background:color-mix(in srgb,var(--c) 8%,transparent)}#py406Out .py6v p{margin:4px 0 0}#py406Out .py6t{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--c);color:#141a28;font-weight:700;font-size:12px}`; document.head.appendChild(s); }
+}
+return {render};
+})();
