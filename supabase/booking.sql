@@ -204,3 +204,13 @@ revoke all on function public.bk_view_slip(text, uuid) from public;
 grant execute on function public.bk_set_code(text) to authenticated;
 grant execute on function public.bk_view(text) to anon, authenticated;
 grant execute on function public.bk_view_slip(text, uuid) to anon, authenticated;
+
+-- ─── v365.4: ปิดสิทธิ์ฟังก์ชันภายในจากผู้ไม่ได้ล็อกอิน ───
+revoke execute on function public.bk_code_check(text) from anon, authenticated;
+revoke execute on function public.on_signup() from anon, authenticated;
+revoke execute on function public.bk_set_code(text) from anon;
+revoke execute on function public.bk_is_admin() from anon;
+revoke execute on function public.is_admin() from anon;
+revoke execute on function public.claim_admin() from anon;
+revoke execute on function public.touch(text) from anon;
+revoke execute on function public.use_grant(text) from anon;

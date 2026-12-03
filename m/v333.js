@@ -7515,7 +7515,7 @@ const left=ts=>{ const ms=ts-Date.now(); if(ms<=0) return 'ถึงเวลา
 const qn=n=>'#'+td(String(n||0).padStart(4,'0'));
 const nowTh=()=>{ const d=new Date(); return `${td(d.getDate())} ${MS[d.getMonth()]} ${td(d.getFullYear()+543)} ${td(String(d.getHours()).padStart(2,'0'))}:${td(String(d.getMinutes()).padStart(2,'0'))} น.`; };
 // ─── Supabase ───
-const SBU='https://meiarbevaqfjyzdltcdz.supabase.co', SBK='sb_publishable_PBXYopJXBydZwHyvbsjGNA_kRi4_-Oe';
+const SBU='https://kqdhzrnfvfmthwilivum.supabase.co', SBK='sb_publishable_aEY7XHsnFhClqZBx0GHeIw_CKZ2fJ8k';
 async function rpc1(fn,args,ms){ const ac=typeof AbortController!=='undefined'?new AbortController():null; const t=setTimeout(()=>ac&&ac.abort(),ms);
 try{ const h={apikey:SBK,'Content-Type':'application/json'}; const S=D.cloud&&D.cloud.session; if(S&&S.access_token&&fn==='bk_set_code') h.Authorization='Bearer '+S.access_token;
 const r=await fetch(SBU+'/rest/v1/rpc/'+fn,{method:'POST',headers:h,body:JSON.stringify(args||{}),signal:ac?ac.signal:undefined}); const x=await r.text(); let j=null; try{ j=x?JSON.parse(x):null; }catch(_){ j=x; }
