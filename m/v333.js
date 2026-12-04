@@ -10278,3 +10278,45 @@ ${card(GD,'cal','ปายะของดาวจรใหญ่เมื่อ
 }
 return {render};
 })();
+
+
+window.PT407=(()=>{
+const H=()=>window.AP389.H;
+const RULE=[['MO',11,'จันทร์ในลาภะ','ใจงาม มีเมตตา คนรักใคร่ ได้ลาภจากผู้คนและมิตรสหาย','#cfd8ff'],['JU',4,'พฤหัสบดีในพันธุ','มีผู้ใหญ่และญาติพี่น้องหนุน บ้านเรือนมั่นคง ได้รับโอกาสและการอุปถัมภ์','#e9c46a'],['VE',3,'ศุกร์ในสหัชชะ','เสน่ห์แรง คนรอบตัวเอ็นดู พูดจาน่าฟัง เพื่อนฝูงและพี่น้องช่วยเหลือ (ตำราเน้นข้อนี้เป็นพิเศษ)','#ff8fd1']];
+const DIG={MO:{1:['อุจ',2],3:['เกษตร',2],7:['นิจ',-2],9:['ประ',-1]},JU:{8:['เกษตร',2],11:['เกษตร',2],3:['อุจ',2],9:['นิจ',-2],2:['ประ',-1],5:['ประ',-1]},VE:{1:['เกษตร',2],6:['เกษตร',2],11:['อุจ',2],5:['นิจ',-2],7:['ประ',-1],0:['ประ',-1]}};
+const SEP=(a,b)=>{ let d=Math.abs(((a-b)%360+360)%360); return d>180?360-d:d; };
+function lotus(on){ // ๓ กลีบ: ซ้าย=ศุกร์ กลาง=พฤหัสบดี ขวา=จันทร์
+ const P=[[-38,RULE[2]],[0,RULE[1]],[38,RULE[0]]]; let s='<defs><radialGradient id="pt7g"><stop offset="0" stop-color="#ffd6ec" stop-opacity=".7"/><stop offset="1" stop-color="#ffd6ec" stop-opacity="0"/></radialGradient></defs>';
+ const n=on.filter(Boolean).length; s+=`<circle cx="120" cy="120" r="${60+n*18}" fill="url(#pt7g)" opacity="${n?1:.25}" class="${n?'pt7glow':''}"/>`;
+ [[-62],[62]].forEach(([a])=>{ s+=`<path d="M120 160 C ${120+a*1.4} 140, ${120+a*1.5} 90, ${120+a*0.9} 70 C ${120+a*0.5} 100, ${120+a*0.2} 130, 120 160Z" fill="#2c3a5c" opacity=".7"/>`; });
+ P.forEach(([a,r],i)=>{ const lit=on[[2,1,0][i]]; s+=`<g transform="rotate(${a} 120 160)" class="pt7p${lit?' on':''}" style="--d:${i*0.25}s"><path d="M120 160 C 92 130, 96 70, 120 40 C 144 70, 148 130, 120 160Z" fill="${lit?r[4]:'#3a4766'}" fill-opacity="${lit?.9:.55}" stroke="${lit?'#fff':'#5b6b8c'}" stroke-width="1.5"/><text x="120" y="98" text-anchor="middle" font-size="18" font-weight="700" fill="${lit?'#1a1d30':'#9aa6b8'}">${({MO:'๒',JU:'๕',VE:'๖'})[r[0]]}</text></g>`; });
+ s+=`<ellipse cx="120" cy="168" rx="70" ry="10" fill="#1e7a5a" opacity=".55"/><text x="120" y="208" text-anchor="middle" font-size="14" font-weight="700" fill="${n?'#3fbf7a':'#9aa6b8'}">${n?'ครบ '+'๐๑๒๓'[n]+' ใน ๓ ข้อ':'ยังไม่เข้าเกณฑ์'}</text>`;
+ return `<svg viewBox="0 0 240 220" class="pt7l" role="img" aria-label="ดอกบัวปทุมเกณฑ์">${s}</svg>`; }
+function render(){ const out=document.getElementById('pt407Out'); if(!out||!window.AP389) return; H().css('pt407Out'); let X=null; try{ X=H().ctx(); }catch(e){}
+ const {ic,card,tbl,tag,pl,G,B,Y,GD,GR,fdt,left,ageAt,sg,cnt,SN,HN,TN,posAt,td}=H();
+ const head=`<h3 class="kh8H">${ic('ok',GD,24)} ปทุมเกณฑ์ ดวงมหาเสน่ห์</h3><p class="note">ดวงที่มีจันทร์ในภพลาภะ พฤหัสบดีในภพพันธุ หรือศุกร์ในภพสหัชชะ นับจากลัคนา ข้อใดข้อหนึ่งก็เข้าเกณฑ์ ตำราว่ามากด้วยผู้อุปถัมภ์ เมตตามหานิยม ได้โชคลาภง่าย และได้รับโอกาสอยู่เสมอ</p>`;
+ if(!X||!X.N||X.N.MO==null){ out.innerHTML=head+'<p class="note">ผูกดวงก่อน แล้วกลับมาที่หน้านี้</p>'; return; }
+ const N=X.N, L=X.L, S=k=>N[k]==null?null:sg(N[k]), hh=k=>S(k)==null?null:cnt(L,S(k));
+ const res=RULE.map(([k,h,nm,mean,col])=>{ const s=S(k), on=hh(k)===h, q=[]; let sc=0; const d=(DIG[k]||{})[s]; if(d){ sc+=d[1]; q.push([d[1]>0?G:B,(d[1]>0?'ได้':'ตก')+d[0]]); }
+  if(N.SU!=null&&N[k]!=null){ const sp=SEP(N.SU,N[k]), lim=k==='MO'?12:3; if(sp<=lim){ sc-=2; q.push([B,k==='MO'?'จันทร์ใกล้ดับ':'ดับ (กุมอาทิตย์)']); } }
+  ['SA','RA','MA','KE'].forEach(m=>{ if(S(m)===s){ sc-=1; q.push([B,TN[m]+'กุม']); } else if(S(m)!=null&&(S(m)+6)%12===s){ sc-=1; q.push([Y,TN[m]+'เล็ง']); } });
+  ['JU','VE','ME','MO'].filter(b=>b!==k).forEach(b=>{ if(S(b)===s){ sc+=1; q.push([G,TN[b]+'กุม']); } });
+  return {k,h,nm,mean,col,s,on,cur:hh(k),q,sc}; });
+ const n=res.filter(r=>r.on).length, onQ=res.filter(r=>r.on), avg=onQ.length?onQ.reduce((a,r)=>a+r.sc,0)/onQ.length:0;
+ const lvl=!n?['ยังไม่เข้าปทุมเกณฑ์ในดวงเดิม',GR]:avg>=1?['ปทุมเกณฑ์ที่ดาวมีคุณภาพดี',G]:avg<=-1?['เข้าเกณฑ์ แต่ดาวเสียคุณภาพ ให้ผลน้อยลง',Y]:['เข้าปทุมเกณฑ์ ดาวมาตรฐานกลาง',G];
+ // ปทุมเกณฑ์จร
+ const now=Date.now(), D=864e5, days=[]; let mo=[], cur=null;
+ for(let i=0;i<=366;i++){ const t=now+i*D; let p; try{ p=posAt(t); }catch(e){ break; } const f=RULE.map(([k,h])=>cnt(L,sg(p[k]))===h); days.push({t,f});
+  if(f[0]&&!cur){ cur={a:t}; } if(!f[0]&&cur){ cur.b=t; mo.push(cur); cur=null; } }
+ const spans=k=>{ const o=[]; let c=null; days.forEach(d=>{ if(d.f[k]&&!c) c={a:d.t}; if(!d.f[k]&&c){ c.b=d.t; o.push(c); c=null; } }); if(c){ c.b=null; o.push(c); } return o; };
+ const sJ=spans(1), sV=spans(2), two=[]; { let c=null; days.forEach(d=>{ const m=d.f.filter(Boolean).length>=2; if(m&&!c) c={a:d.t,f:d.f}; if(!m&&c){ c.b=d.t; two.push(c); c=null; } }); if(c){ c.b=null; two.push(c); } }
+ const trow=(nm,col,arr,max)=>arr.slice(0,max).map(x=>`<tr class="ap8r" style="--c:${col}"><td>${nm}</td><td>${x.a<=now+D?tag('กำลังเป็นอยู่',G):fdt(x.a)}</td><td>${x.b?fdt(x.b):'เกิน ๑ ปี'}</td><td>${x.a<=now+D?'-':left(x.a)}</td></tr>`).join('');
+ const tr=trow(`${pl('JU')} พฤหัสบดีจรภพพันธุ`,RULE[1][4],sJ,2)+trow(`${pl('VE')} ศุกร์จรภพสหัชชะ`,RULE[2][4],sV,2)+trow(`${pl('MO')} จันทร์จรภพลาภะ`,RULE[0][4],mo,3);
+ out.innerHTML=head+`<div class="pt7top"><div>${lotus(res.map(r=>r.on))}</div><div class="pt7hero" style="--c:${lvl[1]}"><small>ลัคนาราศี${SN[L]}</small><h3>${lvl[0]}</h3><ul class="pt7ck">${res.map(r=>`<li class="${r.on?'on':''}" style="--c:${r.col}">${ic(r.on?'ok':'grid',r.on?G:GR,16)}<span>${pl(r.k)} ${r.nm}</span><small>${r.on?'เข้าเกณฑ์':`อยู่ภพ${HN[r.cur-1]} (ภพที่ ${td(r.cur)})`}</small></li>`).join('')}</ul></div></div>
+${card(GD,'grid','ผลและคุณภาพของดาวแต่ละข้อ',tbl(['เกณฑ์','ดาวในดวงนี้','คุณภาพดาว','ความหมาย'],res.map(r=>`<tr class="ap8r" style="--c:${r.on?(r.sc<=-1?Y:G):GR}"><td>${r.nm}</td><td>${r.on?tag('เข้าเกณฑ์',G):tag('ภพ'+HN[r.cur-1],GR)}<br><small>ราศี${SN[r.s]}</small></td><td>${r.q.length?r.q.map(([c,t])=>tag(t,c)).join(' '):'<small>มาตรฐานกลาง</small>'}</td><td><small>${r.mean}</small></td></tr>`))+`<p class="note">ตำราย้ำว่าปทุมเกณฑ์จะให้คุณมากหรือน้อยขึ้นกับคุณภาพดาว ภพเรือน มาตรฐานดาว และมุมสัมพันธ์ ระบบจึงตรวจมาตรฐาน (เกษตร อุจ นิจ ประ) ดาวดับ บาปเคราะห์กุมหรือเล็ง และศุภเคราะห์กุมประกอบ</p>`)}
+${card(G,'cal','ปทุมเกณฑ์จร ช่วงเสน่ห์และผู้อุปถัมภ์ใน ๑ ปีข้างหน้า (ต่อยอด)',`${two.length?`<div class="pt7v" style="--c:${G}"><b>${ic('up',G,16)} ช่วงที่ดาวจรเข้าปทุมเกณฑ์ตั้งแต่ ๒ ข้อพร้อมกัน</b><p>${two.slice(0,6).map(x=>tag(fdt(x.a)+(x.b&&x.b-x.a>D?' – '+fdt(x.b):''),G)).join(' ')}</p><p class="note">เหมาะกับการนัดเจรจา ขอความช่วยเหลือจากผู้ใหญ่ เปิดตัว หรือเริ่มงานที่ต้องอาศัยคน</p></div>`:'<p class="note">ใน ๑ ปีข้างหน้าไม่มีช่วงที่ดาวจรเข้าเกณฑ์ ๒ ข้อพร้อมกัน</p>'}${tbl(['ดาวจร (นับจากลัคนาเดิม)','เริ่ม','สิ้นสุด','นับถอยหลัง'],[tr])}<p class="note">ส่วนนี้ระบบเพิ่มเอง ใช้ตำแหน่งดาวจรเทียบกับลัคนาเดิม ไม่ได้อยู่ในข้อความต้นทาง</p>`)}
+<p class="note">ที่มา: ถอดความจากโพสต์เก็บสถิติ "ดวงปทุมเกณฑ์ ดวงมหาเสน่ห์" ในกลุ่มโหราศาสตร์ไทย (ไม่ระบุชื่อผู้เขียน) · ระบบเรียบเรียงใหม่ · ในระบบยังมีปทุมเกณฑ์อีกแบบในหมวดโยคเกณฑ์ ซึ่งนับเฉพาะพฤหัสบดีอยู่ภพพันธุ</p>`;
+ if(!document.getElementById('pt407css')){ const s=document.createElement('style'); s.id='pt407css'; s.textContent=`#pt407Out .pt7top{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:16px;align-items:center;margin:10px 0 14px}@media(max-width:700px){#pt407Out .pt7top{grid-template-columns:1fr}}#pt407Out .pt7l{width:100%!important;max-width:300px!important;height:auto!important;display:block;margin:0 auto}#pt407Out .pt7p{transform-box:view-box}#pt407Out .pt7p.on path{animation:pt7b 2.8s ease-in-out infinite;animation-delay:var(--d)}@keyframes pt7b{50%{fill-opacity:.65}}#pt407Out .pt7glow{animation:pt7g 3.2s ease-in-out infinite;transform-origin:120px 120px}@keyframes pt7g{50%{opacity:.55}}#pt407Out .pt7hero{border:1px solid color-mix(in srgb,var(--c) 50%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--c) 16%,transparent),transparent 70%);border-radius:16px;padding:14px 16px}#pt407Out .pt7hero h3{margin:4px 0 8px;font-size:22px;color:var(--c)}#pt407Out .pt7ck{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}#pt407Out .pt7ck li{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:10px;border:1px solid var(--line);opacity:.75}#pt407Out .pt7ck li.on{opacity:1;border-color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent)}#pt407Out .pt7ck li span{flex:1}#pt407Out .pt7ck li small{opacity:.75;font-size:12px}#pt407Out .pt7v{margin:6px 0 10px;padding:10px 12px;border-left:4px solid var(--c);border-radius:8px;background:color-mix(in srgb,var(--c) 8%,transparent)}#pt407Out .pt7v p{margin:6px 0 0}`; document.head.appendChild(s); }
+}
+return {render};
+})();
