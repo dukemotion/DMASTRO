@@ -6606,22 +6606,27 @@ function calSw(){ return `<div class="ig4cal" role="group" aria-label="เลื
 function wheel(r){ const now=Date.now(), L=natL(), ks=['SU','MO','MA','ME','JU','VE','SA','RA','KE','UR'].concat(C374==='L'?['NE','PL']:[]), P={}, R={};
  ks.forEach(k=>{ try{ P[k]=nrm(lon(k,now)); const v=nrm(lon(k,now+36e5)-P[k]); R[k]=k!=='RA'&&k!=='KE'&&v>180; }catch(_){ } });
  const soon={}; r.forEach(o=>{ if(o.t-now<15*DAY&&soon[o.k]==null) soon[o.k]=o; });
- const S=360,c=S/2,R1=170,R2=142,R3=124, ang=l=>(90+l-15)*Math.PI/180, XY=(rr,l)=>[c+rr*Math.cos(ang(l)),c-rr*Math.sin(ang(l))];
- let g='';
- for(let i=0;i<12;i++){ const a0=i*30, a1=a0+30, [x1,y1]=XY(R1,a0),[x2,y2]=XY(R1,a1),[x3,y3]=XY(R2,a1),[x4,y4]=XY(R2,a0), lg=i===L;
-  g+=`<path d="M${x1} ${y1}A${R1} ${R1} 0 0 0 ${x2} ${y2}L${x3} ${y3}A${R2} ${R2} 0 0 1 ${x4} ${y4}Z" fill="${lg?'rgba(201,162,39,.28)':i%2?'rgba(127,140,170,.10)':'rgba(127,140,170,.18)'}" stroke="rgba(127,140,170,.45)" stroke-width="1"/>`;
-  const [tx,ty]=XY((R1+R2)/2,a0+15); g+=`<text x="${tx}" y="${ty}" font-size="12.5" text-anchor="middle" dominant-baseline="middle" fill="${lg?'#c9a227':'currentColor'}" font-weight="${lg?700:400}">${SN[i]}</text>`;
-  const [lx,ly]=XY(R2,a0),[mx,my]=XY(40,a0); g+=`<line x1="${lx}" y1="${ly}" x2="${mx}" y2="${my}" stroke="rgba(127,140,170,.22)" stroke-width="1"/>`; }
- g+=`<circle cx="${c}" cy="${c}" r="${R2}" fill="none" stroke="rgba(127,140,170,.45)"/><circle cx="${c}" cy="${c}" r="40" fill="var(--panel,#121a2c)" stroke="rgba(127,140,170,.45)"/>`;
- // วางดาว: เรียงตามองศา กันทับด้วยการขยับรัศมีเข้า
- const arr=Object.keys(P).sort((a,b)=>P[a]-P[b]); const lane={}; arr.forEach((k,i)=>{ let ln=0; for(let j=0;j<i;j++){ const q=arr[j]; let d=Math.abs(P[k]-P[q]); d=Math.min(d,360-d); if(d<9&&lane[q]===ln) ln++; } lane[k]=ln%3; });
- arr.forEach(k=>{ const rr=R3-lane[k]*24, [x,y]=XY(rr,P[k]), [ex,ey]=XY(R2,P[k]), o=soon[k], col=PC[k];
-  g+=`<line x1="${ex}" y1="${ey}" x2="${x}" y2="${y}" stroke="${col}" stroke-width="1.2" opacity=".7"/>`;
-  if(o){ g+=`<circle cx="${x}" cy="${y}" r="15" fill="none" stroke="${col}" stroke-width="2" class="ig4pulse"/>`; const tl=o.retro?P[k]-14:P[k]+14, [ax,ay]=XY(rr,tl); g+=`<line x1="${x}" y1="${y}" x2="${ax}" y2="${ay}" stroke="${col}" stroke-width="1.6" stroke-dasharray="3 3" marker-end="url(#ig4ar_${k})"/><defs><marker id="ig4ar_${k}" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="${col}"/></marker></defs>`; }
+ // เรขาคณิตเดียวกับจักรราศีหน้าหลัก (ดวงอีแปะ: ช่องกลางสี่เหลี่ยม เมษอยู่บน เวียนทวนเข็ม)
+ const S=380,c=S/2,rW=138,rO=rW+32,half=rW*0.29,D=180/Math.PI,e=90-Math.acos(half/rW)*D;
+ const edges=[-e,e,45,90-e,90+e,135,180-e,180+e,225,270-e,270+e,315].map(nrm), widths=edges.map((v,i)=>nrm(edges[(i+1)%12]-v));
+ const A=l=>{ l=nrm(l); const i=Math.floor(l/30)%12; return nrm(edges[i]+(l-i*30)/30*widths[i]); };
+ const XYa=(rr,a)=>[c+rr*Math.cos((90+a)/D),c-rr*Math.sin((90+a)/D)], XY=(rr,l)=>XYa(rr,A(l));
+ const arc=(r1,r2,a0,a1)=>{ const [x1,y1]=XYa(r2,a0),[x2,y2]=XYa(r2,a1),[x3,y3]=XYa(r1,a1),[x4,y4]=XYa(r1,a0), lg=nrm(a1-a0)>180?1:0; return `M${x1} ${y1}A${r2} ${r2} 0 ${lg} 0 ${x2} ${y2}L${x3} ${y3}A${r1} ${r1} 0 ${lg} 1 ${x4} ${y4}Z`; };
+ const ln='rgba(127,140,170,.55)'; let g='';
+ for(let i=0;i<12;i++){ const a0=edges[i], a1=a0+widths[i], lg=i===L;
+  g+=`<path d="${arc(rW,rO,a0,a1)}" fill="${lg?'rgba(201,162,39,.30)':i%2?'rgba(127,140,170,.10)':'rgba(127,140,170,.18)'}" stroke="${ln}" stroke-width="1"/>`;
+  const [tx,ty]=XYa((rW+rO)/2,a0+widths[i]/2); g+=`<text x="${tx}" y="${ty}" font-size="12.5" text-anchor="middle" dominant-baseline="middle" fill="${lg?'#c9a227':'currentColor'}" font-weight="${lg?700:400}">${SN[i]}</text>`; }
+ const out=Math.sqrt(rW*rW-half*half), dg=rW/Math.SQRT2, Ln=(x1,y1,x2,y2)=>`<line x1="${c+x1}" y1="${c+y1}" x2="${c+x2}" y2="${c+y2}" stroke="${ln}" stroke-width="1"/>`;
+ g+=`<circle cx="${c}" cy="${c}" r="${rW}" fill="none" stroke="${ln}" stroke-width="1.4"/><rect x="${c-half}" y="${c-half}" width="${2*half}" height="${2*half}" fill="var(--panel,#121a2c)" stroke="${ln}" stroke-width="1.2"/>`;
+ g+=Ln(-half,-half,-half,-out)+Ln(half,-half,half,-out)+Ln(-half,half,-half,out)+Ln(half,half,half,out)+Ln(-half,-half,-out,-half)+Ln(-half,half,-out,half)+Ln(half,-half,out,-half)+Ln(half,half,out,half)+Ln(-half,-half,-dg,-dg)+Ln(half,-half,dg,-dg)+Ln(-half,half,-dg,dg)+Ln(half,half,dg,dg);
+ // วางดาวในช่องราศีของตัวเอง ตามองศาจริง ซ้อนกันให้ขยับเข้าใน
+ const arr=Object.keys(P).sort((a,b)=>P[a]-P[b]), lane={}; arr.forEach((k,i)=>{ let ln2=0; const used=new Set(); for(let j=0;j<i;j++){ const q=arr[j]; let d=Math.abs(A(P[k])-A(P[q])); d=Math.min(d,360-d); if(d<11) used.add(lane[q]); } while(used.has(ln2)) ln2++; lane[k]=ln2%3; });
+ arr.forEach(k=>{ const rr=rW-17-lane[k]*25, [x,y]=XY(rr,P[k]), o=soon[k], col=PC[k];
+  if(o){ g+=`<circle cx="${x}" cy="${y}" r="15" fill="none" stroke="${col}" stroke-width="2" class="ig4pulse"/>`; const tl=o.retro?P[k]-12:P[k]+12, [ax,ay]=XY(rr,tl); g+=`<defs><marker id="ig4ar_${k}" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="${col}"/></marker></defs><line x1="${x}" y1="${y}" x2="${ax}" y2="${ay}" stroke="${col}" stroke-width="1.6" stroke-dasharray="3 3" marker-end="url(#ig4ar_${k})"/>`; }
   g+=`<circle cx="${x}" cy="${y}" r="11" fill="${col}" stroke="#fff" stroke-width="1.5"/><text x="${x}" y="${y+.5}" font-size="12" font-weight="700" fill="#fff" text-anchor="middle" dominant-baseline="middle">${PN[k]}</text>`;
   if(R[k]) g+=`<text x="${x+12}" y="${y-10}" font-size="9" fill="${col}" font-weight="700">พ</text>`; });
- const d=new Date(now); g+=`<text x="${c}" y="${c-8}" font-size="11" text-anchor="middle" fill="currentColor" opacity=".75">ดาวจรวันนี้</text><text x="${c}" y="${c+10}" font-size="11.5" font-weight="700" text-anchor="middle" fill="#c9a227">${td(d.getDate())} ${MO_[d.getMonth()]} ${td(d.getFullYear()+543)}</text>`;
- const lg=Object.keys(soon).length?`<p class="ig4n">วงกะพริบพร้อมลูกศร คือดาวที่จะย้ายราศีภายใน ๑๕ วัน · พ = พักร์${L!=null?' · ราศีสีทองคือลัคนาเดิมของคุณ':''}</p>`:`<p class="ig4n">พ = พักร์${L!=null?' · ราศีสีทองคือลัคนาเดิมของคุณ':''}</p>`;
+ const d=new Date(now); g+=`<text x="${c}" y="${c-7}" font-size="10" text-anchor="middle" fill="currentColor" opacity=".75">ดาวจรวันนี้</text><text x="${c}" y="${c+10}" font-size="10.5" font-weight="700" text-anchor="middle" fill="#c9a227">${td(d.getDate())} ${MO_[d.getMonth()]} ${td(d.getFullYear()+543)}</text>`;
+ const lg=`<p class="ig4n">${Object.keys(soon).length?'วงกะพริบพร้อมลูกศร คือดาวที่จะย้ายราศีภายใน ๑๕ วัน · ':''}พ = พักร์${L!=null?' · ราศีสีทองคือลัคนาเดิมของคุณ':''}</p>`;
  return `<div class="ig4wh"><svg viewBox="0 0 ${S} ${S}" role="img" aria-label="จักรราศีดาวจรวันนี้ ปฏิทิน${CALN[C374]}">${g}</svg>${lg}</div>`; }
 function setCal(c){ if(c!=='T'&&c!=='L') return; C374=c; try{ localStorage.setItem('ig374cal',c); }catch(_){ } if(document.getElementById('ig374')) show(true); try{ render(); }catch(_){ } }
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-ig4cal]'); if(b) setCal(b.dataset.ig4cal); });
