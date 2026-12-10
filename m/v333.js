@@ -8884,7 +8884,7 @@ function makeMode(k){ const ID=k.toLowerCase()+'387', OUT=ID+'Out', PRE='px'+k.t
 <ul class="px8l">${n.why.map(([c,t])=>`<li><i style="background:${c}"></i>${t}</li>`).join('')}<li><i style="background:${GD}"></i>เรื่องของภพนี้: ${HT[n.h-1]}</li>${n.lords.length?`<li><i style="background:${A}"></i>เป็นเจ้าเรือนภพ${n.lords.map(h=>HN[h-1]).join(' และ ')} นำเรื่อง${n.lords.map(h=>HT[h-1].split(' ')[0]).join(' ')}มาสู่${HT[n.h-1].split(' ')[0]}</li>`:''}${n.la?`<li><i style="background:${A}"></i>${n.la}ลัคนา</li>`:''}</ul>`)}
 ${tx!=null?card(tv[0],'orbit','ดาว'+TN[k]+'จรตอนนี้',`<p class="px8big">ราศี${SN[ts]} ${fmD(tx)} · ภพ${HN[th-1]} (${td(th)})${rt?' '+tag('พักร์ (ถอยหลัง)',Y):''}</p><p>${tag(tv[1],tv[0])} ${tst?tag(tst,good(tst)?G:bad(tst)?B:GR):''} ${tier?tag(tier[1],tier[2]):''}</p>
 <ul class="px8l"><li><i style="background:${tq[0]>0?G:tq[0]<0?B:Y}"></i>${tq[1]}</li><li><i style="background:${GD}"></i>ช่วงนี้${TN[k]}กระตุ้นเรื่อง${HT[th-1]}</li>${seg&&seg.b?`<li><i style="background:${A}"></i>ย้ายราศี ${fdtm(seg.b)} (${left(seg.b)})</li>`:''}</ul>`):''}</div>
-${k==='KE'?keSec(X):''}${k==='KE'||k==='UR'?keurCard(X,k):''}${window.AP389&&AP389.zsCard?AP389.zsCard(k,OUT)+AP389.mhcCard(k,OUT)+(k==='JU'?AP389.juCard(OUT)+(window.JU405?JU405.card(OUT):''):'')+(k==='MA'?AP389.maCard(OUT):'')+(k==='UR'?AP389.urCard(OUT):'')+(k==='VE'?AP389.vgCard('VE',OUT):'')+(k==='SA'&&window.SA401?SA401.card(OUT):'')+(['SA','JU','UR'].includes(k)?AP389.bigCard(k,OUT):''):''}${window.DC385&&DC385.plCard?DC385.plCard(k,OUT):''}${LRD[(X.L+11)%12]===k?vnSec(X,true):''}${pmSection(k,X,true)}${txSection(k,X,false)}${card(GD,'link','ตำราที่เกี่ยวกับดาว'+TN[k]+'ในระบบ',rel(true))}`; }
+${k==='KE'?keSec(X):''}${k==='KE'||k==='UR'?keurCard(X,k):''}${window.AP389&&AP389.zsCard?AP389.zsCard(k,OUT)+AP389.mhcCard(k,OUT)+(k==='JU'?AP389.juCard(OUT)+(window.JU405?JU405.card(OUT):''):'')+(k==='MA'?AP389.maCard(OUT):'')+(k==='UR'?AP389.urCard(OUT):'')+(k==='VE'?AP389.vgCard('VE',OUT):'')+(k==='SA'&&window.SA401?SA401.card(OUT):'')+(k==='SA'&&window.SA410?SA410.card(OUT):'')+(['SA','JU','UR'].includes(k)?AP389.bigCard(k,OUT):''):''}${window.DC385&&DC385.plCard?DC385.plCard(k,OUT):''}${LRD[(X.L+11)%12]===k?vnSec(X,true):''}${pmSection(k,X,true)}${txSection(k,X,false)}${card(GD,'link','ตำราที่เกี่ยวกับดาว'+TN[k]+'ในระบบ',rel(true))}`; }
  function tNat(){ const PKk=PK[k], rows=SN.map((s,i)=>{ const d=sd(k,i*30+15); return [i,d]; }), sp=rows.filter(r=>r[1]);
   const pairs=ALL.filter(o=>o!==k).map(o=>[o,pmOf(k,o)]).filter(p=>p[1]);
   const sys=[['ไทย','#e8743b',`เลข ${PN[k]} ${PKk.nt}เคราะห์ ธาตุ${PKk.el} · ${PKk.kw}`],['ตะวันตก','#4aa3ff',PKk.w],['ภารตะ','#9a6bd1',PKk.in]];
@@ -10493,4 +10493,59 @@ function card(pos,name,compact){ try{ if(!pos) return ''; const H=find(pos), any
  const body=`<div style="display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px">${chips}</div><div style="border-left:4px solid ${verdict[1]};padding:6px 12px;border-radius:8px;background:color-mix(in srgb,${verdict[1]} 9%,transparent)"><b style="color:${verdict[1]};font-size:16px">${verdict[0]}</b><p style="margin:4px 0 0">${verdict[2]}</p>${L!=null?`<p style="margin:4px 0 0;font-size:12.5px;opacity:.8">ลัคนาราศี${SN[L]} · ราศีที่เล็งลัคนาคือ${SN[(L+6)%12]}</p>`:''}</div>${rows}${compact?'':'<p class="note">นับคู่ดาวที่อยู่ราศีเดียวกัน (กุม) ในดวงกำเนิด · ใช้ประกอบการพิจารณา ไม่ใช่คำตัดสินว่าใครจะนอกใจ</p>'}<p class="note">ที่มา: ถอดความจาก "พระเคราะห์ ๕ คู่เรื่องชู้สาว" โดย บัวทอง เดือนโชติ (วิวิธโหราศาสตร์) ๑๐ ธ.ค. ๒๕๖๙</p>`;
  return `<div class="px8c" style="--c:${verdict[1]};margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px 14px"><h4 style="margin:0 0 6px">พระเคราะห์ ๕ คู่เรื่องชู้สาว${name?' · '+esc(name):''}</h4>${body}</div>`; }catch(e){ console.error(e); return ''; } }
 return {card,find};
+})();
+
+
+window.SA410=(()=>{
+// ดาวเสาร์ เทพบุตรหรือซาตาน · ถอดความจากบทความเคล็ดลับดาวเสาร์ ของอาจารย์ผู้สอนโหราศาสตร์ไทยระบบธาตุและเรือนชาตา (เพจ arjarnthi)
+const H=()=>window.AP389.H;
+const DIG=s=>s===9||s===10?['เกษตร',2]:s===6?['อุจ',2]:s===0?['นิจ',-2]:s===3||s===4?['ประ',-1]:['',0];
+const NAV=lon=>{ const s=Math.floor(lon/30)%12, n=Math.floor((lon%30)/(10/3)); return ([0,9,6,3][s%4]+n)%12; };
+const HM={1:['เสาร์กุมลัคนา','บึกบึน อดทน เสมอต้นเสมอปลาย รับผิดชอบสูง ขยัน หนักเอาเบาสู้ ระมัดระวังตัว กตัญญู โตเกินวัย แต่เครียดง่ายโดยไม่แสดงออก รู้สึกโดดเดี่ยว แบกภาระชีวิตเร็ว และไม่ค่อยเชื่อใจใคร'],
+ 2:['เสาร์อยู่ภพกดุมภะ','เงินมาช้าแต่มั่นคง ครอบครัวลำบากในช่วงแรก แล้วมั่นคงภายหลัง'],
+ 3:['เสาร์อยู่ภพสหัชชะ','เพื่อนมาก แต่เพื่อนบางคนมีชื่อเสียงไม่ดี และมักมีศัตรูมาก'],
+ 4:['เสาร์อยู่ภพพันธุ (จตุโกณ)','ให้คุณหรือให้โทษมากก็ได้ ขึ้นกับมาตรฐานของเสาร์เป็นหลัก'],
+ 5:['เสาร์อยู่ภพปุตตะ (พินทุบาทว์)','ตำราว่า "โทษทุกข์ทายเสาร์" ใจคุกรุ่นด้วยความวิตกกังวล ช่วงเด็กถึงกลางคนลำบาก แต่บั้นปลายดี มีทรัพย์ มีหลักฐาน เลี้ยงตัวได้โดยไม่ต้องพึ่งลูกหลาน'],
+ 7:['เสาร์เล็งลัคนา (ภพปัตนิ พินทุบาทว์)','มีทุกข์เรื่องคู่ครอง หุ้นส่วน คู่สัญญา หรือการลงทุนร่วม'],
+ 8:['เสาร์อยู่ภพมรณะ','ทุกข์ลึก และชีวิตเปลี่ยนแปลงแรง'],
+ 9:['เสาร์อยู่ภพศุภะ','ชอบคิดฝันในสิ่งที่เป็นไปได้ยาก สนใจศาสนา ถ้าพฤหัสบดีให้คุณ เป็นแบบพระสงฆ์ที่ผู้คนเคารพมาก ถ้าพฤหัสบดีไม่ให้คุณ ระวังความคิดฟุ้งซ่านในบั้นปลาย'],
+ 10:['เสาร์อยู่ภพกัมมะ','งานหนักแต่สำเร็จใหญ่ อยู่ไม่เป็นที่ ชอบเดินทาง ระวังอุบัติเหตุ มักไม่ได้อยู่กับพ่อแม่ หรือเป็นลูกรักของฝ่ายหนึ่งแต่ไม่ถูกกับอีกฝ่าย และมักมีผู้ใหญ่ที่ไม่ใช่ญาติเมตตา']};
+const EL=['ไฟ','ดิน','ลม','น้ำ'], ELM={'ไฟ':'ร้อนแรง กดดันสูง','ดิน':'อดทน มั่นคง (ธาตุที่เหมาะกับเสาร์ที่สุด)','ลม':'เครียด วิตกกังวล','น้ำ':'ซึมลึก เก็บกด'};
+const CJ={ME:['คู่สมพล (พุธ–เสาร์)','พูดน้อยแต่พูดจริงทำจริง คำพูดจับใจ เจรจาและโต้แย้งเฉียบขาด ถ้าส่งถึงลัคนามักเชื่อมั่นตัวเองสูง ไม่ค่อยฟังใคร คิดขวางโลก ไม่ชอบระเบียบ'],
+ MA:['เสาร์–อังคาร','อารมณ์รุนแรง ฉุนเฉียวง่าย สุขภาพไม่แข็งแรง เป็นสัญลักษณ์ของการผ่าตัด ถ้าทั้งคู่เสียทั้งในราศีและนวางค์ มีโอกาสผ่าตัดสูง'],
+ JU:['คู่พระคู่โจร (เสาร์–พฤหัสบดี)','ต้นร้ายปลายดี เริ่มต้นวุ่นวาย ผู้ใหญ่ให้โทษ ถูกเบียดบังความดี ระวังตกจากตำแหน่ง ถูกใส่ร้าย ความรักผิดหวัง แต่งช้าหรือหย่าร้าง แต่บั้นปลายรุ่งโรจน์มาก'],
+ VE:['เสาร์–ศุกร์','อุปสรรคมาก ผิดหวังเรื่องรัก ครอบครัวแตกร้าว ไม่สุขในชีวิตสมรส ระวังโรคช่องท้อง ลำไส้ กระเพาะปัสสาวะ ถุงน้ำดี นิ่ว ไต และสายตา'],
+ RA:['คู่มิตร (เสาร์–ราหู)','ถ้าดาวคู่นี้ได้ตำแหน่งดี ให้คุณตามเรือนที่อยู่ ถ้าเสีย ชีวิตระส่ำระสาย อ่อนแอ เชื่อคนง่าย ระวังอุบัติเหตุและคดีความ ห้ามเซ็นค้ำประกันให้ใคร'],
+ KE:['เสาร์–เกตุ','หนุนให้สำเร็จ ชอบเดินทาง จริงใจ รักอิสระ ใจบุญ มีอุดมการณ์ พูดตรง เจ้าระเบียบ อาจมีมรดก มีเกียรติ แต่ต้องอดทนต่อสู้ปัญหาก่อนสำเร็จในบั้นปลาย']};
+function card(OUT){ let X=null; try{ X=H().ctx(); }catch(e){} if(!X||!X.N||X.N.SA==null) return ''; const {ic,card:cd,tbl,tag,pl,G,B,Y,GD,GR,td,fdt,ageAt,sg,cnt,SN,HN,TN,posAt,LRD}=H();
+ try{
+ const N=X.N, L=X.L, sS=sg(N.SA), hS=cnt(L,sS), S=k=>N[k]==null?null:sg(N[k]);
+ const [dg,dv]=DIG(sS), nS=NAV(N.SA), [ndg,ndv]=DIG(nS);
+ let kal=false; try{ kal=X.bt&&taksaNatal(X.bt).m['กาลกิณี']===7; }catch(_){ }
+ let sc=dv+ndv; const pos=[], neg=[];
+ if(dg) (dv>0?pos:neg).push(`ราศี${SN[sS]} ${dv>0?'ได้':'ตก'}${dg}`); if(ndg) (ndv>0?pos:neg).push(`นวางค์ราศี${SN[nS]} ${ndv>0?'ได้':'ตก'}${ndg}`);
+ if(kal){ neg.push('เป็นดาวกาลกิณีของวันเกิด'); sc-=hS===1?2:1; }
+ if(S('JU')===sS){ pos.push('พฤหัสบดีกุมช่วยประคอง'); sc+=1; } if(S('RA')===sS){ neg.push('ราหูกุม'); sc-=1; }
+ const deva=sc>=2, satan=sc<=-2, col=deva?G:satan?B:Y, el=EL[sS%4];
+ const out=[];
+ out.push(cd(col,'ok','ดาวเสาร์เป็นเทพบุตรหรือซาตาน',`<div class="ap8hero" style="--c:${col}">${ic(deva?'up':satan?'warn':'orbit',col,40)}<div><small>${pl('SA')} เสาร์ราศี${SN[sS]} ภพ${HN[hS-1]} · นวางค์ราศี${SN[nS]} · ธาตุ${el}</small><h3>${deva?'เสาร์เทพบุตร':satan?'เสาร์ซาตาน':'เสาร์สองหน้า'}</h3><p>${pos.map(t=>tag(t,G)).join(' ')} ${neg.map(t=>tag(t,B)).join(' ')}</p></div></div>
+<p>${deva?'เสาร์ได้ตำแหน่งดีทั้งในราศีและนวางค์ ทำให้อดทน บึกบึน กล้าหาญ เป็นนักสู้ใจถึงที่ไม่ยอมใครง่ายๆ ความสำเร็จมาจากความสามารถและวินัยของตัวเอง':satan?'เสาร์เสียตำแหน่ง ตำราว่าวิตกจริต กลัดกลุ้ม เดือดร้อนรำคาญบ่อย ชีวิตลุ่มๆ ดอนๆ ระวังเจ็บป่วยและอุบัติเหตุ ยิ่งดิ้นรนแบบไม่มีแผนยิ่งเหนื่อย ควรเดินช้าแต่มั่นคง':'เสาร์ไม่ได้ดีหรือเสียชัดเจน ให้ผลทั้งสองด้านตามช่วงเวลาและภพที่อยู่'}${kal&&hS===1?' · <b>เสาร์เป็นกาลกิณีและกุมลัคนา</b> ตำราว่ากังวลมาก ทุกข์มาก ต้องระวังเป็นพิเศษ':''}</p>
+<p>ตำราโลกธาตุว่า อังคารร้าย ราหูร้ายกว่า แต่เสาร์ร้ายที่สุด เพราะร้ายแบบยืดเยื้อ กดทับ บั่นทอน ไม่ใช่ทำลายทันที แต่เสาร์ก็ให้ความสำเร็จสูงที่สุดเมื่อผ่านบททดสอบได้ <b>เสาร์ไม่ให้โชค แต่ให้ผลตอบแทนจากความอดทน</b></p>`));
+ const hm=HM[hS]; const rows=[];
+ if(hm) rows.push(`<tr class="ap8r" style="--c:${[5,7,8].includes(hS)?B:[1,4,10].includes(hS)?Y:G}"><td>${hm[0]}</td><td>${hm[1]}</td></tr>`);
+ rows.push(`<tr class="ap8r" style="--c:${el==='ดิน'?G:el==='ไฟ'?B:Y}"><td>เสาร์ธาตุ${el} (ราศี${SN[sS]})</td><td>${ELM[el]}</td></tr>`);
+ if(hS===2&&[6,8,12].includes(cnt(L,S('JU')))) rows.push(`<tr class="ap8r" style="--c:${B}"><td>เสาร์ภพกดุมภะ และพฤหัสบดีอยู่ทุสถาน</td><td>ไม่ควรประกอบอาชีพปล่อยเงินกู้ ระวังถูกโกงทั้งต้นทั้งดอก</td></tr>`);
+ out.push(cd(GD,'grid','เสาร์ตามภพและธาตุ',tbl(['ตำแหน่ง','ผล'],rows)));
+ // ทุระทุราโยค
+ const lordOf=k=>{ const o=[]; for(let x=1;x<=12;x++) if(LRD[(L+x-1)%12]===k) o.push(x); return o; };
+ const dd=['SU','MO','MA','ME','JU','VE','RA'].filter(k=>S(k)!=null&&(S(k)===(sS+1)%12||S(k)===(sS+11)%12));
+ out.push(cd(dd.length?B:G,'warn','ทุระทุราโยคจากดาวเสาร์',dd.length?tbl(['ดาว','อยู่','ทุกข์ยากเรื่อง'],dd.map(k=>`<tr class="ap8r" style="--c:${B}"><td>${pl(k)} ${TN[k]}</td><td>${S(k)===(sS+1)%12?'ราศีที่ ๒ จากเสาร์ (หน้า)':'ราศีที่ ๑๒ จากเสาร์ (หลัง)'}</td><td>${lordOf(k).length?lordOf(k).map(x=>'ภพ'+HN[x-1]).join(' · '):'ตามความหมายของดาว'}</td></tr>`))+'<p class="note">ดาวที่อยู่ราศีที่ ๒ หรือ ๑๒ จากเสาร์ ดาวนั้นเป็นเจ้าเรือนใด ชีวิตจะทุกข์ยากในเรื่องของภพนั้น</p>':'<p class="note">ไม่มีดาวอยู่ราศีที่ ๒ หรือ ๑๒ จากเสาร์ จึงไม่เข้าทุระทุราโยค</p>'));
+ // ดาวร่วมราศี
+ const cj=Object.keys(CJ).filter(k=>S(k)===sS);
+ if(cj.length) out.push(cd(GD,'grid','ดาวร่วมราศีกับเสาร์ (เพิ่มเติมจากตำรานี้)',tbl(['คู่ดาว','ผล'],cj.map(k=>`<tr class="ap8r" style="--c:${['JU','KE','ME'].includes(k)?Y:B}"><td>${pl(k)} ${CJ[k][0]}</td><td>${CJ[k][1]}${k==='MA'&&[1,5,7,9].includes(hS)?' '+tag('ส่งกำลังถึงลัคนา',B):''}</td></tr>`))));
+ // เสาร์ให้ผลตอนอายุเท่าไร: เสาร์จรคืนตำแหน่งเดิม
+ const ret=[]; try{ if(X.bt){ const D=864e5*30.4; let prev=null; for(let i=240;i<=12*95;i++){ const t=X.bt+i*D; const d=((posAt(t).SA-N.SA)%360+540)%360-180; if(prev!=null&&prev<0&&d>=0&&Math.abs(d)<20&&(!ret.length||t-ret[ret.length-1]>864e5*365*20)) ret.push(t); prev=d; if(ret.length>=3) break; } } }catch(_){ }
+ out.push(cd(GD,'cal','เสาร์ให้ผลตอนอายุเท่าไร',`<p>เสาร์คือดาวแห่งเวลา ให้ถาม ๓ ข้อแทนการตัดสินว่าดีหรือร้าย คือ เสาร์สอนอะไร เสาร์เอาอะไรไปก่อน และเสาร์ให้ผลตอนอายุเท่าไร หลายดวงจะเห็นภาพ ต้นชีวิตทุกข์ กลางชีวิตเริ่มตั้งตัว ปลายชีวิตมั่นคง</p>${ret.length?`<p>เสาร์จรกลับมาที่ตำแหน่งเดิมของดวง (จุดเปลี่ยนรอบเสาร์): ${ret.map(t=>tag(`${fdt(t)} อายุ ${ageAt(t)}`,t<Date.now()?GR:Y)).join(' ')}</p>`:''}<p class="note">ที่มา: ถอดความจากบทความเคล็ดลับดาวเสาร์ ของอาจารย์ผู้สอนโหราศาสตร์ไทยระบบธาตุและเรือนชาตา (เพจ arjarnthi) · ตำราให้ดูธาตุชั้น อสีติธาตุ ราชาโชค มหาจักร ประกอบ ระบบนี้ยังไม่ได้คำนวณส่วนนั้น จึงใช้มาตรฐานราศี นวางค์ กาลกิณี และดาวที่กุมแทน</p>`));
+ return `<div class="sa410" style="margin-top:12px">${out.join('')}</div>`; }catch(e){ console.error(e); return ''; } }
+return {card};
 })();
