@@ -10521,7 +10521,7 @@ function card(OUT){ let X=null; try{ X=H().ctx(); }catch(e){} if(!X||!X.N||X.N.S
  try{
  const N=X.N, L=X.L, sS=sg(N.SA), hS=cnt(L,sS), S=k=>N[k]==null?null:sg(N[k]);
  const [dg,dv]=DIG(sS), nS=NAV(N.SA), [ndg,ndv]=DIG(nS);
- let kal=false; try{ kal=X.bt&&taksaNatal(X.bt).m['กาลกิณี']===7; }catch(_){ }
+ let kal=false; try{ kal=X.bt&&taksaNatal((typeof WSTATE!=='undefined'&&WSTATE&&WSTATE.bt instanceof Date)?WSTATE.bt:new Date(+X.bt)).m['กาลกิณี']===7; }catch(_){ }
  let sc=dv+ndv; const pos=[], neg=[];
  if(dg) (dv>0?pos:neg).push(`ราศี${SN[sS]} ${dv>0?'ได้':'ตก'}${dg}`); if(ndg) (ndv>0?pos:neg).push(`นวางค์ราศี${SN[nS]} ${ndv>0?'ได้':'ตก'}${ndg}`);
  if(kal){ neg.push('เป็นดาวกาลกิณีของวันเกิด'); sc-=hS===1?2:1; }
@@ -10548,4 +10548,46 @@ function card(OUT){ let X=null; try{ X=H().ctx(); }catch(e){} if(!X||!X.N||X.N.S
  out.push(cd(GD,'cal','เสาร์ให้ผลตอนอายุเท่าไร',`<p>เสาร์คือดาวแห่งเวลา ให้ถาม ๓ ข้อแทนการตัดสินว่าดีหรือร้าย คือ เสาร์สอนอะไร เสาร์เอาอะไรไปก่อน และเสาร์ให้ผลตอนอายุเท่าไร หลายดวงจะเห็นภาพ ต้นชีวิตทุกข์ กลางชีวิตเริ่มตั้งตัว ปลายชีวิตมั่นคง</p>${ret.length?`<p>เสาร์จรกลับมาที่ตำแหน่งเดิมของดวง (จุดเปลี่ยนรอบเสาร์): ${ret.map(t=>tag(`${fdt(t)} อายุ ${ageAt(t)}`,t<Date.now()?GR:Y)).join(' ')}</p>`:''}<p class="note">ที่มา: ถอดความจากบทความเคล็ดลับดาวเสาร์ ของอาจารย์ผู้สอนโหราศาสตร์ไทยระบบธาตุและเรือนชาตา (เพจ arjarnthi) · ตำราให้ดูธาตุชั้น อสีติธาตุ ราชาโชค มหาจักร ประกอบ ระบบนี้ยังไม่ได้คำนวณส่วนนั้น จึงใช้มาตรฐานราศี นวางค์ กาลกิณี และดาวที่กุมแทน</p>`));
  return `<div class="sa410" style="margin-top:12px">${out.join('')}</div>`; }catch(e){ console.error(e); return ''; } }
 return {card};
+})();
+
+
+window.FM411=(()=>{
+// ฆาฏมหาอุจจ์ · ถอดความจากตำราดาวมหาอุจจ์ให้โทษต่อดวงชะตา (ภาพตำราที่ผู้ใช้แนบ ไม่ระบุผู้แต่ง)
+const H=()=>window.AP389.H;
+const R=[['SU',0,1,8],['MO',1,2,6],['MA',9,10,1],['ME',5,6,2],['JU',3,4,4],['VE',11,0,5],['SA',6,7,3],['RA',7,8,7]]; // [ดาว, ราศีมหาอุจจ์, ลัคนา, วันเกิด]
+const NUM={SU:'๑',MO:'๒',MA:'๓',ME:'๔',JU:'๕',VE:'๖',SA:'๗',RA:'๘'};
+const DN={1:'อาทิตย์',2:'จันทร์',3:'อังคาร',4:'พุธ (กลางวัน)',5:'พฤหัสบดี',6:'ศุกร์',7:'เสาร์',8:'พุธกลางคืน'};
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function chk(pos,bt){ const {sg}=H(); let day=null; try{ day=thaiDay8(bt instanceof Date?bt:new Date(+bt)).d; }catch(_){ } const L=sg(pos.LA!=null?pos.LA:0);
+ return R.map(([k,ex,lg,dy])=>{ const p=pos[k]!=null&&sg(pos[k])===ex, l=pos.LA!=null&&L===lg, d=day===dy; return {k,ex,lg,dy,p,l,d,n:[p,l,d].filter(Boolean).length}; }); }
+function seal(rs){ const {G,B,Y,GR}=H(), c=120, r0=48, r1=104, D=Math.PI/180; let s='';
+ rs.forEach((x,i)=>{ const a0=(-90+i*45-21)*D, a1=(-90+i*45+21)*D, P=(r,a)=>`${(c+r*Math.cos(a)).toFixed(1)} ${(c+r*Math.sin(a)).toFixed(1)}`, col=x.n===3?B:x.n===2?Y:x.p?'#6c7fa8':'#3a4766', am=(a0+a1)/2;
+  s+=`<path d="M${P(r0,a0)} A${r0} ${r0} 0 0 1 ${P(r0,a1)} L${P(r1,a1)} A${r1} ${r1} 0 0 0 ${P(r1,a0)}Z" fill="${col}" fill-opacity="${x.n>=2?.9:.6}" stroke="#fff" stroke-opacity=".5" class="${x.n===3?'fm1hot':''}"/><text x="${(c+76*Math.cos(am)).toFixed(1)}" y="${(c+76*Math.sin(am)).toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="18" font-weight="700" fill="#fff">${NUM[x.k]}</text>`;
+  [0,1,2].forEach(j=>{ const on=[x.p,x.l,x.d][j], aa=am+(j-1)*9*D; s+=`<circle cx="${(c+114*Math.cos(aa)).toFixed(1)}" cy="${(c+114*Math.sin(aa)).toFixed(1)}" r="3.2" fill="${on?(x.n===3?B:Y):'none'}" stroke="${on?'none':GR}"/>`; }); });
+ const hit=rs.some(x=>x.n===3), part=rs.some(x=>x.n===2);
+ s+=`<circle cx="${c}" cy="${c}" r="${r0-4}" fill="${hit?B:part?Y:G}" fill-opacity=".16" stroke="${hit?B:part?Y:G}"/><text x="${c}" y="${c-6}" text-anchor="middle" font-size="13" font-weight="700" fill="${hit?B:part?Y:G}">${hit?'เข้าเกณฑ์':part?'ใกล้เกณฑ์':'ไม่เข้า'}</text><text x="${c}" y="${c+12}" text-anchor="middle" font-size="10" fill="currentColor" opacity=".75">ฆาฏมหาอุจจ์</text>`;
+ return `<svg viewBox="0 0 240 240" class="fm1s" role="img" aria-label="วงตรวจฆาฏมหาอุจจ์ ๘ ดาว">${s}</svg>`; }
+function render(){ const out=document.getElementById('fm411Out'); if(!out||!window.AP389) return; H().css('fm411Out'); css();
+ const {ic,card,tbl,tag,pl,G,B,Y,GD,GR,fdt,left,sg,cnt,SN,HN,TN,posAt,td}=H();
+ const head=`<h3 class="kh8H">${ic('warn',B,24)} ฆาฏมหาอุจจ์ ดาวมหาอุจจ์ที่ให้โทษ</h3><p class="note">ตำราว่าดาวที่ได้มหาอุจจ์ปกติเป็นดาวดีมีกำลังสูง แต่มีเกณฑ์บังคับ ๘ ข้อ ถ้าดาวนั้นเป็นมหาอุจจ์ ลัคนาอยู่ราศีที่กำหนด และเกิดในวันที่กำหนด ครบทั้ง ๓ เงื่อนไข ดาวมหาอุจจ์กลับให้โทษ เรียกว่า "ฆาฏมหาอุจจ์" จะประสบอุบัติภัย หรือทรัพย์สมบัติเสียหาย ในช่วงหนึ่งของชีวิต</p>`;
+ let X=null; try{ X=H().ctx(); }catch(e){}
+ const rulesTbl=(rs)=>tbl(['ดาวมหาอุจจ์','ลัคนา','เกิดวัน','ดวงนี้'],R.map(([k,ex,lg,dy],i)=>{ const x=rs&&rs[i]; const c=!x?GR:x.n===3?B:x.n===2?Y:GR; const mk=(on,t)=>`<span class="fm1c ${on?'on':''}">${ic(on?'ok':'grid',on?(x.n===3?B:Y):GR,13)}${t}</span>`;
+  return `<tr class="ap8r" style="--c:${c}"><td>${pl(k)} ${TN[k]} มหาอุจจ์ราศี${SN[ex]}</td><td>ราศี${SN[lg]}</td><td>${DN[dy]}</td><td>${x?mk(x.p,'ดาว')+mk(x.l,'ลัคนา')+mk(x.d,'วัน')+(x.n===3?' '+tag('ฆาฏมหาอุจจ์',B):''):'-'}</td></tr>`; }));
+ if(!X||!X.N||X.N.SU==null){ out.innerHTML=head+card(GD,'grid','ตารางเกณฑ์ ๘ ข้อ',rulesTbl(null))+'<p class="note">ผูกดวงก่อน แล้วกลับมาที่หน้านี้ เพื่อตรวจดวงที่เปิดอยู่</p>'; return; }
+ const pos=Object.assign({},X.N,{LA:X.L*30+15}); const BT=(typeof WSTATE!=='undefined'&&WSTATE&&WSTATE.bt instanceof Date)?WSTATE.bt:new Date(+X.bt); const rs=chk(pos,BT), hit=rs.filter(x=>x.n===3), part=rs.filter(x=>x.n===2);
+ let day=null; try{ day=thaiDay8(BT).d; }catch(_){ }
+ const V=hit.length?['ดวงนี้เข้าเกณฑ์ฆาฏมหาอุจจ์',B,`${hit.map(x=>TN[x.k]).join(' และ ')}เป็นมหาอุจจ์ที่ให้โทษ ตำราว่าจะมีช่วงหนึ่งของชีวิตที่ประสบอุบัติภัยหรือทรัพย์สินเสียหาย ควรมีประกันภัย ระวังการเดินทาง และไม่วางทรัพย์ไว้ที่เดียว`]:part.length?['ใกล้เกณฑ์ แต่ยังไม่ครบ ๓ ข้อ',Y,`${part.map(x=>`${TN[x.k]}ขาด${!x.p?'มหาอุจจ์':!x.l?'ลัคนา':'วันเกิด'}`).join(' · ')} เกณฑ์นี้เป็นเกณฑ์บังคับ ต้องครบทั้ง ๓ ข้อจึงให้โทษ`]:['ดวงนี้ไม่เข้าเกณฑ์ฆาฏมหาอุจจ์',G,'ดาวมหาอุจจ์ในดวง (ถ้ามี) ให้คุณตามปกติ'];
+ const ux=rs.filter(x=>x.p);
+ // ช่วงดาวต้นเหตุจรเข้าราศีมหาอุจจ์อีกครั้ง (ต่อยอด)
+ let tr=''; try{ const now=Date.now(), Dd=864e5; tr=(hit.length?hit:[]).map(x=>{ const fast=x.k==='MO', step=fast?.25:2, hz=fast?60:365*30, sp=[]; let c=null; for(let i=0;i<=hz/step;i++){ const t=now+i*step*Dd, on=sg(posAt(t)[x.k])===x.ex; if(on&&!c) c={a:t}; if(!on&&c){ c.b=t; sp.push(c); c=null; if(sp.length>=4) break; } } if(c){ c.b=null; sp.push(c); }
+  return sp.slice(0,4).map(s=>`<tr class="ap8r" style="--c:${B}"><td>${pl(x.k)} ${TN[x.k]}จรเข้าราศี${SN[x.ex]}</td><td>${s.a<=now+Dd?tag('กำลังเป็นอยู่',B):fdt(s.a)}</td><td>${s.b?fdt(s.b):'-'}</td><td>${s.a<=now+Dd?'-':left(s.a)}</td></tr>`).join(''); }).join(''); }catch(_){ }
+ // ดวงที่บันทึกไว้
+ let pr=''; try{ const P=loadProfiles()||[]; pr=P.map(p=>{ try{ const c=profChart(p); const r=chk(c.pos,c.bt), h=r.filter(x=>x.n===3), q=r.filter(x=>x.n===2); return `<tr class="ap8r" style="--c:${h.length?B:q.length?Y:G}"><td>${esc(p.name)}</td><td>${h.length?h.map(x=>tag('ฆาฏ'+TN[x.k],B)).join(' '):q.length?q.map(x=>tag('ใกล้: '+TN[x.k],Y)).join(' '):tag('ไม่เข้าเกณฑ์',G)}</td></tr>`; }catch(_){ return ''; } }).join(''); }catch(_){ }
+ out.innerHTML=head+`<div class="fm1top"><div>${seal(rs)}<p class="fm1lg"><span><i style="background:${B}"></i>ครบ ๓ ข้อ</span><span><i style="background:${Y}"></i>ครบ ๒ ข้อ</span><span><i style="background:#6c7fa8"></i>ดาวเป็นมหาอุจจ์</span></p></div><div class="fm1v" style="--c:${V[1]}"><small>ลัคนาราศี${SN[X.L]} · เกิดวัน${day?DN[day]:'-'}</small><h3>${V[0]}</h3><p>${V[2]}</p><p>${ux.length?'ดาวมหาอุจจ์ในดวงนี้: '+ux.map(x=>tag(`${TN[x.k]} ราศี${SN[x.ex]} ภพ${HN[cnt(X.L,x.ex)-1]}`,x.n===3?B:G)).join(' '):'<small>ดวงนี้ไม่มีดาวเป็นมหาอุจจ์</small>'}</p></div></div>`
+ +card(GD,'grid','ตารางเกณฑ์ ๘ ข้อ เทียบกับดวงนี้',rulesTbl(rs)+`<p class="note">ข้อสังเกตของระบบ: ทุกข้อในตำรา ดาวมหาอุจจ์จะอยู่ราศีที่ ๑๒ จากลัคนาพอดี คือภพวินาศ ดาวที่มีกำลังมากที่สุดจึงไปเสริมกำลังให้เรือนแห่งความสูญเสีย ส่วนวันเกิดเป็นเงื่อนไขที่ตำรากำหนดเฉพาะแต่ละข้อ</p>`)
+ +(tr?card(B,'cal','ช่วงควรระวัง: ดาวต้นเหตุจรกลับเข้าราศีมหาอุจจ์ (ต่อยอด)',tbl(['ดาว','เริ่ม','สิ้นสุด','อีก'],[tr])+'<p class="note">ตำราบอกเพียงว่าเกิดในช่วงหนึ่งของชีวิต ช่วงในตารางนี้ระบบคำนวณเพิ่มเอง เป็นช่วงที่ดาวต้นเหตุกลับไปมีกำลังในราศีเดิม ใช้เป็นช่วงเฝ้าระวัง ไม่ใช่คำทำนายตายตัว</p>'):'')
+ +(pr?card(GD,'grid','ตรวจดวงที่บันทึกไว้ทั้งหมด',tbl(['ชื่อ','ผล'],[pr])):'')
+ +`<p class="note">วันเกิดใช้วันแบบไทย (เปลี่ยนวันเมื่อพระอาทิตย์ขึ้น) และพุธกลางคืนตั้งแต่ ๑๘.๐๐ น. ถึงก่อนรุ่งเช้า · ตำแหน่งดาวและลัคนาใช้ปฏิทินเดียวกับดวงหลักของระบบ · ที่มา: ถอดความจากตำรา "ดาวมหาอุจจ์ให้โทษต่อดวงชะตา" (ภาพหน้าตำราที่แนบมา ไม่ระบุผู้แต่ง)</p>`; }
+function css(){ if(document.getElementById('fm411css')) return; const s=document.createElement('style'); s.id='fm411css'; s.textContent=`#fm411Out .fm1top{display:grid;grid-template-columns:minmax(0,280px) 1fr;gap:16px;align-items:center;margin:10px 0 14px}@media(max-width:700px){#fm411Out .fm1top{grid-template-columns:1fr}}#fm411Out .fm1s{width:100%!important;max-width:280px!important;height:auto!important;display:block;margin:0 auto}#fm411Out .fm1hot{animation:fm1p 1.6s ease-in-out infinite}@keyframes fm1p{50%{fill-opacity:.55}}#fm411Out .fm1v{border:1px solid color-mix(in srgb,var(--c) 55%,transparent);border-left:5px solid var(--c);border-radius:14px;padding:14px 16px;background:color-mix(in srgb,var(--c) 8%,transparent)}#fm411Out .fm1v h3{margin:4px 0 6px;color:var(--c)}#fm411Out .fm1v small{opacity:.75}#fm411Out .fm1lg{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;font-size:12px;opacity:.85;margin:6px 0 0}#fm411Out .fm1lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}#fm411Out .fm1c{display:inline-flex;align-items:center;gap:3px;margin-right:8px;font-size:12px;opacity:.55;white-space:nowrap}#fm411Out .fm1c.on{opacity:1;font-weight:700}#fm411Out .fm1c svg{width:13px!important;height:13px!important}`; document.head.appendChild(s); }
+return {render};
 })();
