@@ -10322,7 +10322,22 @@ function card(OUT){ let X=null; try{ X=H().ctx(); }catch(e){} if(!X||!X.N||X.N.J
  if(S('VE')===sJ||(N.VE!=null)){ const sV=S('VE'), now=Date.now(), D=864e5; let a=null,b=null; for(let i=0;i<=4400;i+=2){ const t=now+i*D; let s; try{ s=sg(posAt(t).JU); }catch(e){ break; } if(s===sV&&a==null) a=t; if(a!=null&&s!==sV){ b=t; break; } }
   if(a) out.push(cd(Y,'cal','พฤหัสบดีจรทับศุกร์เดิม',`<p>${pl('VE')} ศุกร์เดิมอยู่ราศี${SN[sV]} · ${a<=now?tag('กำลังเป็นอยู่',B):tag('เริ่ม '+fdt(a),Y)+' '+tag(left(a),GR)} ${b?tag('ถึง '+fdt(b),GR):''} · อายุ ${ageAt(a)}</p><p>${S('VE')===sJ?'ดวงที่พฤหัสบดีกับศุกร์ร่วมราศี ':''}ตำราเตือนว่าช่วงพฤหัสบดีจรทับศุกร์ให้ระวังข่าวลวงและข้อมูลที่ดูดีแต่ไม่จริง ไม่ควรลงทุนก้อนใหญ่ ตรวจสอบก่อนเชื่อเสมอ</p>`)); }
  out.push(`<p class="note">ที่มา: ถอดความจากบทความ "เคล็ดลับเกี่ยวกับดาวพฤหัส" และ "ดาวดับ" ของอาจารย์ผู้สอนโหราศาสตร์ไทยระบบธาตุและเรือนชาตา (เพจ arjarnthi) · ระบบเขียนใหม่ ตัดช่องทางติดต่อออก · ตำราให้ดูธาตุชั้นของพฤหัสบดีประกอบ ระบบนี้ยังไม่ได้คำนวณธาตุชั้น จึงใช้มาตรฐานราศี ภพ นวางค์ และดาวดับแทน</p>`);
- return `<div class="ju405" style="margin-top:12px">${out.join('')}</div>`; }catch(e){ console.error(e); return ''; } }
+ // พฤหัสบดีนิจราศีมังกร · ถอดความจาก การค้นคว้าและบันทึกศิลปะการพยากรณ์ ของหลวงสาริตธนการ (เผยแพร่โดยวิวิธโหราศาสตร์)
+ if(sJ===9){ const BT=(typeof WSTATE!=='undefined'&&WSTATE&&WSTATE.bt instanceof Date)?WSTATE.bt:(X.bt?new Date(+X.bt):null);
+  let kal=null, d8=null; try{ kal=taksaNatal(BT).m['กาลกิณี']; d8=thaiDay8(BT).d; }catch(_){ }
+  let tnJ=false; try{ tnJ=tanusetCh(WSTATE.nat).key==='JU'; }catch(_){ }
+  const KN={1:'อาทิตย์',2:'จันทร์',3:'อังคาร',4:'พุธ',5:'พฤหัสบดี',6:'ศุกร์',7:'เสาร์',8:'ราหู'}, TL=[3,6,4,2,1,4,6,3,5,7,8,5];
+  const lagKal=kal!=null&&TL[L]===kal, libra=L===6, flip=lagKal||libra||tnJ, juKal=kal===5;
+  const f=[[lagKal,`ลัคนาอยู่เรือนกาลกิณี (ราศี${SN[L]} เป็นเรือนของ${KN[TL[L]]}${kal!=null?` · กาลกิณีวันเกิดคือ${KN[kal]}`:''})`],[libra,'ลัคนาสถิตราศีตุลย์'],[tnJ,'พฤหัสบดีนิจเป็นดาวตนุเศษ']];
+  const fx=f.map(([on,t])=>`<li class="${on?'on':''}">${ic(on?'ok':'grid',on?G:GR,15)}<span>${t}</span></li>`).join('');
+  out.push(`<style>.ju5f{list-style:none;padding:0;margin:6px 0 10px;display:grid;gap:6px}.ju5f li{display:flex;gap:8px;align-items:center;padding:7px 10px;border:1px solid rgba(138,143,152,.35);border-radius:10px;opacity:.6}.ju5f li.on{opacity:1;border-color:#2faa5a;background:rgba(47,170,90,.1);font-weight:600}.ju5f svg{width:15px!important;height:15px!important;flex:none}.ju5r{border-left:4px solid var(--c);border-radius:10px;padding:10px 12px;background:color-mix(in srgb,var(--c) 9%,transparent);margin:8px 0}.ju5r b{display:flex;align-items:center;gap:6px}.ju5r svg{width:16px!important;height:16px!important}</style>`+cd(flip?G:B,flip?'up':'warn','พฤหัสบดีนิจราศีมังกร: ตกต่ำ หรือพลิกเป็นดวงเด่น',`<div class="ap8hero" style="--c:${flip?G:B}">${ic(flip?'up':'warn',flip?G:B,40)}<div><small>${pl('JU')} พฤหัสบดีราศีมังกร ภพ${HN[hJ-1]}</small><h3>${flip?'นิจที่พลิกกลับเป็นดี':'นิจที่ยังไม่มีเกณฑ์พลิก'}</h3><p>${flip?'ดวงนี้เข้าเงื่อนไขที่ตำราว่าทำให้พฤหัสบดีนิจกลับเด่น':'ยังไม่พบเงื่อนไขที่ทำให้พฤหัสบดีนิจพลิกกลับ'}</p></div></div>
+<p><b>ผลของพฤหัสบดีนิจโดยทั่วไป</b> ตำราว่ามักพลาดเพราะคำพูด เข้าทำนองโอษฐภัย อาจต้องโทษหรือถูกกักขัง งานอาชีพไม่ค่อยสุขสบาย แม้รับราชการก็ต้องทำงานหนัก</p>
+<p><b>เกณฑ์ที่พลิกนิจกลับเป็นดี</b> หลวงสาริตธนการบันทึกว่าพบดวงที่ประสบความสำเร็จยิ่งใหญ่หลายดวงมีพฤหัสบดีนิจ จึงต้องดูลัคนาประกอบ ถ้าเข้าข้อใดข้อหนึ่งต่อไปนี้ พฤหัสบดีนิจกลับเด่นในดวงอย่างคาดไม่ถึง</p><ul class="ju5f">${fx}</ul>
+${flip?`<p>ดาวนิจตัวนี้จะให้ศิลปะและปรัชญาอย่างแท้จริง เข้าใจงานช่างทุกแขนงได้ลึกกว่าคนที่เรียนมาโดยตรง ยิ่งสนใจวิชาไสยศาสตร์หรือศาสตร์เร้นลับ ยิ่งเก่งเหนือผู้อื่น</p>`:''}
+<div class="ju5r" style="--c:${juKal?G:Y}"><b>${ic('ok',juKal?G:Y,16)} วิธีแก้ด้วยการตั้งชื่อ</b><p>ตำราแนะให้ตั้งชื่อในภูมิของราหู คือใช้ทักษาของคนเกิดวันพุธกลางคืน ซึ่งพฤหัสบดีเป็นกาลกิณี จึงเว้นอักษรวรรคพฤหัสบดี (จ ฉ ช ซ ฌ ญ) เท่ากับให้พฤหัสบดีนิจเป็นกาลกิณีซ้ำอีกชั้น ดวงจะกลับรุ่งเรือง ตำราว่าแค่ตั้งชื่อให้ถูกทาง พฤหัสบดีนิจก็กลายเป็นพฤหัสบดีศรีชาติได้อย่างน่าประหลาด${juKal?' · <b>ดวงนี้เกิดวันพุธกลางคืน พฤหัสบดีจึงเป็นกาลกิณีตามวันเกิดอยู่แล้ว</b>':''}</p></div>
+<p class="note">ที่มา: ถอดความจาก "การค้นคว้าและบันทึกศิลปะการพยากรณ์" ของหลวงสาริตธนการ (ภาพเผยแพร่โดยวิวิธโหราศาสตร์) · ระบบตีความ "ลัคนาอยู่เรือนกาลกิณี" ว่าเจ้าเรือนของราศีลัคนาเป็นดาวกาลกิณีของวันเกิด โดยใช้เจ้าเรือนแบบไทย (กุมภ์เป็นเรือนราหู)</p>`)); }
+ 
+return `<div class="ju405" style="margin-top:12px">${out.join('')}</div>`; }catch(e){ console.error(e); return ''; } }
 return {card};
 })();
 
